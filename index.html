@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fisikatik sendagaietara</title>
+<meta name="description" content="Fisikatik sendagaietara · De la física a los medicamentos. Charlas de Martin Fuentetaja Leza (DIPC).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/talk.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<div id="home" class="view">
+  <div class="home-in">
+    <div class="hero">
+      <div style="display:grid;gap:18px;min-width:0">
+        <div class="eyebrow">Martin Fuentetaja Leza · DIPC</div>
+        <h1><span class="eu">Fisikatik sendagaietara</span><span class="es">De la física a los medicamentos</span></h1>
+        <p class="lead"><span class="eu">Bi hitzaldi, bi adin. Aukeratu zein hasi.</span><span class="es">Dos charlas, dos edades. Elige cuál empezar.</span></p>
+      </div>
+      <div class="molbox"><canvas id="mol-home" aria-label="Kafeina molekula biraka"></canvas><div class="molcap">kafeina · C₈H₁₀N₄O₂</div></div>
+    </div>
+    <div class="decks">
+      <button class="deckcard" data-open="eso" style="--dc:var(--o)">
+        <div class="tile" style="--tc:var(--o)"><span class="z">3</span><span class="m">50'</span><span class="sym">Db</span><span class="nm">DBH 3</span></div>
+        <div style="min-width:0">
+          <div class="eyebrow">DBH 3 · 3º ESO</div>
+          <h3 style="margin-top:6px"><span class="eu">Sendagaiak ordenagailuz diseinatzen</span><span class="es">Diseñando medicamentos con el ordenador</span></h3>
+          <div class="meta">50 min · jokoa mugikorrean, simulazioa, ELA, lehiaketa zuzenean</div>
+        </div>
+      </button>
+      <button class="deckcard" data-open="bach" style="--dc:var(--n)">
+        <div class="tile" style="--tc:var(--n)"><span class="z">2</span><span class="m">50'</span><span class="sym">Bt</span><span class="nm">Batxilergoa</span></div>
+        <div style="min-width:0">
+          <div class="eyebrow">2. Batxilergoa · 2º Bachillerato</div>
+          <h3 style="margin-top:6px"><span class="eu">17 urterekin inork esan ez zidana</span><span class="es">Lo que nadie me contó a los 17</span></h3>
+          <div class="meta">50 min · nire bidea, fisika kuantikoa, zuen galderak zuzenean</div>
+        </div>
+      </button>
+    </div>
+    <div class="keys">
+      <span><kbd>→</kbd> <kbd>espacio</kbd> avanzar</span>
+      <span><kbd>←</kbd> retroceder</span>
+      <span><kbd>N</kbd> notas</span>
+      <span><kbd>G</kbd> guion</span>
+      <span><kbd>F</kbd> pantalla completa</span>
+      <span><kbd>Esc</kbd> inicio</span>
+      <span><kbd>Q</kbd>/<kbd>E</kbd> girar molécula</span>
+      <span>Alumnos: <a href="jokoa.html?r=eso">jokoa</a> · <a href="lehiaketa.html?r=eso">lehiaketa</a> · <a href="galderak.html?r=bach">galderak</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STAGE ============ -->
+<div id="stage" class="view" hidden>
+
+<!-- ================= DBH 3 ================= -->
+<div class="deck" id="deck-eso" hidden>
+
+  <section class="slide" data-min="1" data-sym="Ha" data-name="Hasiera">
+    <div class="shead"><div class="eyebrow">DBH 3 · 3º ESO</div></div>
+    <div class="sbody">
+      <div class="cols">
+        <div style="display:grid;gap:calc(var(--u)*2.4)">
+          <h1><span class="eu">Sendagaiak ordenagailuz diseinatzen</span><span class="es">Diseñando medicamentos con el ordenador</span></h1>
+          <div class="txt"><b>Martin Fuentetaja Leza</b>
+            <span class="eu">Fisikaria · DIPC, Donostia</span>
+            <span class="es">Físico · DIPC, Donostia</span></div>
+        </div>
+        <div class="molbox"><canvas data-mol="caffeine" aria-label="Kafeina"></canvas><div class="molcap">kafeina · C₈H₁₀N₄O₂</div></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>1 min.</b> Preséntate en una frase: estudiaste Física, trabajas en el DIPC (Donostia) y diseñas medicamentos con el ordenador.</p>
+      <p>Señala la molécula: «Esto es una molécula de verdad: la cafeína, la del café de vuestros padres. Hoy vamos a ver cómo se inventa una medicina… sin tocar un tubo de ensayo».</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="5" data-sym="As" data-name="Asmatu!">
+    <div class="shead"><h2><span class="eu">Asmatu!</span><span class="es">¡Adivina!</span></h2></div>
+    <div class="sbody">
+      <div class="polls">
+        <div class="poll">
+          <p class="q"><span class="eu">Zenbat urte behar dira sendagai berri bat sortzeko?</span><span class="es">¿Cuántos años se tarda en crear un medicamento nuevo?</span></p>
+          <button class="opt"><b>A</b><span><span class="eu">1–2 urte</span><span class="es">1–2 años</span></span></button>
+          <button class="opt"><b>B</b><span><span class="eu">5 urte</span><span class="es">5 años</span></span></button>
+          <button class="opt" data-ok><b>C</b><span><span class="eu">10–15 urte</span><span class="es">10–15 años</span></span></button>
+          <div><button class="btn sm reveal">Erantzuna · Respuesta</button></div>
+        </div>
+        <div class="poll">
+          <p class="q"><span class="eu">Zenbat diru kostatzen da?</span><span class="es">¿Cuánto dinero cuesta?</span></p>
+          <button class="opt"><b>A</b><span><span class="eu">10 milioi €</span><span class="es">10 millones €</span></span></button>
+          <button class="opt"><b>B</b><span><span class="eu">100 milioi €</span><span class="es">100 millones €</span></span></button>
+          <button class="opt" data-ok><b>C</b><span><span class="eu">1.000 milioi € baino gehiago</span><span class="es">Más de 1.000 millones €</span></span></button>
+          <div><button class="btn sm reveal">Erantzuna · Respuesta</button></div>
+        </div>
+        <div class="poll">
+          <p class="q"><span class="eu">10.000 molekula probatzen dira. Zenbat iristen dira farmaziara?</span><span class="es">Se prueban 10.000 moléculas. ¿Cuántas llegan a la farmacia?</span></p>
+          <button class="opt"><b>A</b><span><span class="eu">1.000</span><span class="es">mil</span></span></button>
+          <button class="opt"><b>B</b><span><span class="eu">100</span><span class="es">cien</span></span></button>
+          <button class="opt" data-ok><b>C</b><span><span class="eu">1</span><span class="es">una</span></span></button>
+          <div><button class="btn sm reveal">Erantzuna · Respuesta</button></div>
+        </div>
+      </div>
+      <p class="kicker step"><span class="eu">Horregatik erabiltzen ditugu ordenagailuak: molekulak azkarrago eta merkeago probatzeko.</span><span class="es">Por eso usamos ordenadores: para probar moléculas más rápido y más barato.</span></p>
+    </div>
+    <aside class="notes">
+      <p><b>5 min.</b> Una pregunta cada vez. Votación a mano alzada, haz clic en lo más votado y luego en «Respuesta».</p>
+      <ul>
+        <li>Tiempo: 10–15 años desde que se descubre la molécula hasta la farmacia.</li>
+        <li>Coste: los estudios dan entre 1.000 y 2.500 millones de dólares por fármaco aprobado, contando los que fracasan.</li>
+        <li>De unas 5.000–10.000 moléculas iniciales, aproximadamente 1 acaba aprobada.</li>
+      </ul>
+      <p>Pulsa → para la frase final.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="Ni" data-name="Nor naiz?">
+    <div class="shead"><h2><span class="eu">Nor naiz ni?</span><span class="es">¿Quién soy?</span></h2></div>
+    <div class="sbody">
+      <div class="tl" data-timeline data-tl="eso"><svg viewBox="0 20 1000 275" role="group" aria-label="Ibilbidea"></svg></div>
+      <div class="tldetail" aria-live="polite"></div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> Cada → mueve la partícula al siguiente punto (← vuelve). Solo al llegar a «¿Y después?», → pasa a «¿Dónde trabajo?». Usa las mismas fotos que bachillerato (<code>img/bidea-1.jpg</code> … <code>bidea-5.jpg</code>). Breve: la ESO no necesita tu CV.</p>
+      <ul>
+        <li>¿Qué te gustaba a su edad? ¿Qué asignatura odiabas?</li>
+        <li>¿Sabías que acabarías haciendo esto? Probablemente no: dilo.</li>
+        <li>«¿Alguien sabe qué hace un físico?». Escucha 2–3 respuestas.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="2" data-sym="Dp" data-name="DIPC">
+    <div class="shead"><h2><span class="eu">Non lan egiten dut?</span><span class="es">¿Dónde trabajo?</span></h2></div>
+    <div class="sbody">
+      <div class="cols" style="align-items:start">
+        <div style="display:grid;gap:calc(var(--u)*1.6)">
+          <figure class="photo" style="--ar:16/9"><div class="frame" data-file="img/dipc.jpg"><img src="img/dipc.jpg" alt="DIPC eraikina, Donostia" onerror="this.closest('.photo').classList.add('missing')"></div><figcaption data-credit="dipc"></figcaption></figure>
+          <h3><span class="eu">DIPC · Donostia International Physics Center</span></h3>
+          <p class="txt"><span class="eu">Fisikako ikerketa-zentroa, Donostian. Mundu osoko ikertzaileak eta superordenagailuak.</span><span class="es">Centro de investigación en física, en Donostia. Investigadores de todo el mundo y superordenadores.</span></p>
+        </div>
+        <div style="display:grid;gap:calc(var(--u)*1.6)">
+          <figure class="photo" style="--ar:16/9"><div class="frame" data-file="img/ibm-quantum.jpg"><img src="img/ibm-quantum.jpg" alt="IBM ordenagailu kuantikoa" onerror="this.closest('.photo').classList.add('missing')"></div><figcaption data-credit="ibm"></figcaption></figure>
+          <h3><span class="eu">Ordenagailu kuantikoa Donostian</span><span class="es">Un ordenador cuántico en Donostia</span></h3>
+          <p class="txt"><span class="eu">2025eko urria: Europako lehen <b>IBM Quantum System Two</b>, 156 qubitekin.</span><span class="es">Octubre de 2025: el primer IBM Quantum System Two de Europa, con 156 cúbits.</span></p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>2 min.</b> «¿Quién ha oído hablar del ordenador cuántico de Donostia?». Muchos lo habrán visto en las noticias.</p>
+      <p><b>Ojo con la precisión:</b> el IBM Quantum System Two está en el IBM-Euskadi Quantum Computational Center (inaugurado el 14 de octubre de 2025), no es «del DIPC». Puedes decir que el DIPC forma parte del ecosistema cuántico de Donostia; verifica tú qué relación concreta tiene tu centro con la máquina.</p>
+      <p>Un ordenador cuántico usa las leyes de la cuántica, lo mismo que estudiaste en el máster.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="Sg" data-name="Sarraila">
+    <div class="shead"><h2><span class="eu">Sarraila eta giltza</span><span class="es">La cerradura y la llave</span></h2></div>
+    <div class="sbody">
+      <div class="cols">
+        <div style="display:grid;gap:calc(var(--u)*2.2)">
+          <p class="lead"><span class="eu">Zure gorputzean milaka <span class="mark">proteina</span> daude: makina txikiak dira.</span><span class="es">En tu cuerpo hay miles de proteínas: son máquinas diminutas.</span></p>
+          <p class="lead"><span class="eu">Sendagaia <span class="mark">giltza</span> bat da: proteinaren zulo batean sartu, eta makina piztu edo itzaltzen du.</span><span class="es">Un medicamento es una llave: entra en un hueco de la proteína y enciende o apaga la máquina.</span></p>
+          <div class="facts">
+            <div class="step"><span class="dot"></span><p class="txt"><b><span class="eu">1. Forma egokia</span></b><span class="es">Tiene que tener la forma correcta</span></p></div>
+            <div class="step"><span class="dot" style="background:var(--n)"></span><p class="txt"><b><span class="eu">2. Kargak: + eta − elkar erakartzen dute</span></b><span class="es">Cargas: + y − se atraen</span></p></div>
+          </div>
+        </div>
+        <div class="cbox" style="--ar:1000/600"><canvas data-dock="static" aria-label="Proteina eta molekula"></canvas></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> Saca el candado y la llave. «La proteína es la cerradura; el fármaco, la llave».</p>
+      <p>→ dos veces para las dos reglas. «¿Qué pasa si acercáis dos imanes por el mismo polo?»</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="5" data-sym="Jo" data-name="Jokoa">
+    <div class="shead"><h2><span class="eu">Sartu giltza!</span><span class="es">¡Encaja la llave!</span></h2></div>
+    <div class="sbody">
+      <div class="dockwrap" data-dockui>
+        <div class="cbox" style="--ar:1000/600"><canvas data-dock="game" aria-label="Docking jokoa"></canvas></div>
+        <div class="panel">
+          <div class="lbl">Molekula · Molécula</div>
+          <div class="ligs"></div>
+          <div class="row"><button class="btn sm" data-rot="-1" aria-label="Biratu ezkerrera">⟲</button><button class="btn sm" data-rot="1" aria-label="Biratu eskuinera">⟳</button><button class="btn sm" data-reset>Berriz · Reiniciar</button></div>
+          <div class="lbl">Lotura-energia · Energía de unión</div>
+          <div class="energy">0,0<small>kcal/mol</small></div>
+          <div><div class="gauge"><i></i></div><div class="gauge-l"><span>txarra · mala</span><span>ona · buena</span></div></div>
+          <div class="status"></div>
+          <button class="btn primary" data-auto>Ordenagailuak bila dezala<span class="es" style="color:inherit;opacity:.85">Que busque el ordenador</span></button>
+          <div class="counter"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>5 min.</b> Haz tú la demo en grande, con 1–2 voluntarios. En la siguiente diapositiva lo juegan todos en el móvil.</p>
+      <ul>
+        <li><b>A</b> es la buena: forma en L y cargas complementarias (≈ −12 kcal/mol).</li>
+        <li><b>B</b> es demasiado grande: choca siempre.</li>
+        <li><b>C</b> tiene la forma de A pero las cargas al revés.</li>
+        <li><b>D</b> es pequeña: entra, pero se une poco.</li>
+      </ul>
+      <p>Pulsa «Que busque el ordenador» con A: prueba ~45.000 posiciones en un par de segundos.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="4" data-sym="Tx" data-name="Zuen txanda">
+    <div class="shead"><h2><span class="eu">Zuen txanda!</span><span class="es">¡Os toca!</span></h2></div>
+    <div class="sbody">
+      <div class="txanda">
+        <div class="qr" data-qr="jokoa.html?r=eso"></div>
+        <div class="board" data-board="eso">
+          <div class="row" style="justify-content:space-between"><span class="lbl">Sailkapena · Clasificación</span><span class="counter" data-players></span></div>
+          <ol></ol>
+          <div class="row"><button class="btn sm confirm" data-clear>Garbitu · Borrar</button></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>4 min.</b> Que escaneen el QR (o escriban la dirección). Cada uno pone un apodo (sin nombre y apellidos) y prueba moléculas. La clasificación se actualiza sola.</p>
+      <p>Pista para que suban: «Probad a girarla». El récord posible ronda −12. Premio para el primero.</p>
+      <p>Antes de empezar la charla, pulsa «Borrar» para vaciar la clasificación de ensayos.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="5" data-sym="La" data-name="Laborategia">
+    <div class="shead"><h2><span class="eu">Nire laborategia ordenagailu bat da</span><span class="es">Mi laboratorio es un ordenador</span></h2></div>
+    <div class="sbody">
+      <div class="mdwrap">
+        <div class="cbox" style="--ar:1000/560"><canvas data-md aria-label="Dinamika molekularra"></canvas></div>
+        <div class="panel">
+          <div class="therm">
+            <label class="lbl" for="md-temp">Tenperatura · Temperatura</label>
+            <input type="range" id="md-temp" min="0.05" max="2.4" step="0.01" value="0.08">
+            <div class="ends"><span>hotza · frío</span><span>beroa · calor</span></div>
+          </div>
+          <div class="phase" aria-live="polite"><span class="eu">Solidoa</span><span class="es">Sólido</span></div>
+          <p class="txt"><span class="eu">Atomo bakoitzak fisikaren legeak betetzen ditu. Ordenagailuak urratsez urrats kalkulatzen du nora mugitzen den.</span><span class="es">Cada átomo cumple las leyes de la física. El ordenador calcula, paso a paso, a dónde se mueve.</span></p>
+          <div class="stat"><b>≈ 100.000</b><span><span class="eu">atomo: proteina bat bere urarekin</span><span class="es">átomos: una proteína con su agua</span></span></div>
+          <div class="stat"><b>1 µs</b><span><span class="eu">simulatzeko, egun batzuk superordenagailuan</span><span class="es">de simulación cuesta varios días de superordenador</span></span></div>
+          <div class="counter mdc"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>5 min.</b> Dinámica molecular de verdad (Lennard-Jones con gravedad), calculada en directo. Que alguien mueva el termómetro: sólido → líquido → gas. Azul lento, rojo rápido.</p>
+      <p>«Nadie ha programado que esto se derrita. Solo le he dado al ordenador las leyes de la física».</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="Ar" data-name="ARC">
+    <div class="shead"><h2><span class="eu">Zure garunean birus zahar baten arrastoa dago</span><span class="es">En tu cerebro hay el rastro de un virus antiguo</span></h2></div>
+    <div class="sbody">
+      <div class="cols">
+        <div class="facts">
+          <div class="step"><span class="dot"></span><p class="lead"><span class="eu"><b>ARC</b> proteinak oroitzapenak finkatzen laguntzen du.</span><span class="es">La proteína ARC ayuda a fijar los recuerdos.</span></p></div>
+          <div class="step"><span class="dot"></span><p class="lead"><span class="eu">Bere genea, duela milioika urte gure arbasoen DNAn sartu zen birus batetik dator.</span><span class="es">Su gen viene de un virus que se coló en el ADN de nuestros antepasados hace millones de años.</span></p></div>
+          <div class="step"><span class="dot"></span><p class="lead"><span class="eu">Oraindik ere birus-itxurako kapsulak eraikitzen ditu, neuronen artean gauzak eramateko.</span><span class="es">Todavía construye cápsulas con forma de virus para llevar cosas entre neuronas.</span></p></div>
+        </div>
+        <div class="capsid"><canvas data-capsid aria-label="Kapsula baten eskema"></canvas></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> Gancho: «Tenéis algo de virus en el cerebro… y os ayuda a recordar». Cada → una frase.</p>
+      <p>Fuente: Pastuzyn et al., <i>Cell</i> 2018. Enlaza: «¿Y si esas cápsulas transportaran algo malo?» → ELA.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="El" data-name="ELA">
+    <div class="shead"><h2><span class="eu">Zer da ELA?</span><span class="es">¿Qué es la ELA?</span></h2></div>
+    <div class="sbody">
+      <div class="cols" style="align-items:start">
+        <div style="display:grid;gap:calc(var(--u)*2)">
+          <p class="lead"><span class="eu"><b>Esklerosi Albo Amiotrofikoa:</b> mugimendua kontrolatzen duten neuronak pixkanaka hiltzen dira.</span><span class="es">Esclerosis Lateral Amiotrófica: mueren poco a poco las neuronas que controlan el movimiento.</span></p>
+          <p class="txt"><span class="eu">Muskuluak ahultzen dira: oinez ibili, hitz egin, irentsi, arnasa hartu…</span><span class="es">Los músculos se debilitan: andar, hablar, tragar, respirar…</span></p>
+          <div class="cols" style="gap:calc(var(--u)*1.6);grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+            <div class="stat"><b>3</b><span><span class="eu">diagnostiko berri egunero Espainian</span><span class="es">diagnósticos nuevos al día en España</span></span></div>
+            <div class="stat"><b>≈ 4.000</b><span><span class="eu">pertsona bizi dira ELArekin Espainian</span><span class="es">personas viven con ELA en España</span></span></div>
+            <div class="stat"><b>0</b><span><span class="eu">sendabide</span><span class="es">curas, por ahora</span></span></div>
+          </div>
+          <p class="src">Iturria · Fuente: Sociedad Española de Neurología (SEN)</p>
+        </div>
+        <div class="photos" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <figure class="photo" style="--ar:4/5"><div class="frame" data-file="img/hawking.jpg"><img src="img/hawking.jpg" alt="Stephen Hawking" style="object-position:76% 35%" onerror="this.closest('.photo').classList.add('missing')"></div>
+            <figcaption><b>Stephen Hawking</b> (1942–2018), fisikaria · físico. 21 urterekin diagnostikatu zioten · diagnosticado a los 21. <span data-credit="hawking"></span></figcaption></figure>
+          <figure class="photo" style="--ar:4/5"><div class="frame" data-file="img/unzue.jpg"><img src="img/unzue.jpg" alt="Juan Carlos Unzué" style="object-position:56% 25%" onerror="this.closest('.photo').classList.add('missing')"></div>
+            <figcaption><b>Juan Carlos Unzué</b>, atezain eta entrenatzaile ohia · exportero y exentrenador. 2020an diagnostikatua · diagnosticado en 2020. <span data-credit="unzue"></span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> Con tacto: puede que alguien tenga un caso cercano. Tono serio pero esperanzador: «por eso investigamos».</p>
+      <p>Hawking vivió 55 años con ELA, algo excepcional (la esperanza de vida habitual es de 3–5 años tras el diagnóstico). Unzué, exportero de Osasuna y el Barça, es una de las voces más conocidas: impulsó la «Ley ELA» (2024).</p>
+      <p>Datos SEN: unas 4.000–4.500 personas con ELA en España; 3 diagnósticos nuevos al día (~900 al año).</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="4" data-sym="Mk" data-name="Mekanismoa">
+    <div class="shead"><h2><span class="eu">Gure hipotesia: ARC kapsulek TDP-43 garraiatzen dute</span><span class="es">Nuestra hipótesis: las cápsulas de ARC transportan TDP-43</span></h2></div>
+    <div class="sbody">
+      <div class="mech" data-mech>
+        <div class="cbox" style="--ar:1000/520"><canvas aria-label="ARC kapsulen animazioa"></canvas></div>
+        <div class="panel">
+          <div class="stage" aria-live="polite"></div>
+          <div class="stages"></div>
+          <div class="row"><button class="btn sm" data-play>❚❚ Gelditu</button><button class="btn sm" data-restart>↺ Hasieratik</button></div>
+          <label class="switch"><input type="checkbox" data-drug> <span><span class="eu">Sendagaiarekin</span><span class="es">Con fármaco</span></span></label>
+          <p class="txt"><span class="eu"><span class="mark">Nire lana:</span> kapsula muntatzea eragozten duten molekulak bilatzea.</span><span class="es">Mi trabajo: buscar moléculas que impidan montar la cápsula.</span></p>
+          <p class="src">TDP-43: neuronetan izorratu eta pilatzen den proteina; ELA duten paziente gehienetan agertzen da. · Proteína que se estropea y se acumula en las neuronas; aparece en la mayoría de pacientes con ELA.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>4 min.</b> Deja correr la animación una vez explicando cada fase: 1) piezas de ARC; 2) se montan en una cápsula que encierra TDP-43; 3) la cápsula sale de la neurona dentro de una vesícula; 4) cruza; 5) la neurona vecina la absorbe y el TDP-43 se libera allí: la enfermedad se propaga.</p>
+      <p>Luego activa «Con fármaco»: las moléculas amarillas se pegan a las piezas de ARC, la cápsula no se monta y el TDP-43 se queda donde estaba. «Eso es lo que busco con el ordenador».</p>
+      <p>Es una <b>hipótesis</b> en investigación (p. ej. «Modulation of retroviral capsid assembly halts ARC-mediated TDP-43 intercellular spreading», 2026). Ajusta el discurso a lo que diga exactamente tu grupo.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="8" data-sym="Le" data-name="Lehiaketa">
+    <div class="shead"><h2><span class="eu">Lehiaketa!</span><span class="es">¡Concurso!</span></h2></div>
+    <div class="sbody">
+      <div class="quiz" data-livequiz="eso">
+        <div>
+          <div class="qn"></div>
+          <div class="q"></div>
+          <div class="opts"></div>
+          <div class="row" style="margin-top:16px"><button class="btn sm" data-qprev>← Aurrekoa</button><button class="btn sm reveal">Erantzuna · Respuesta</button><button class="btn sm primary" data-qnext>Hurrengoa →</button></div>
+        </div>
+        <div class="quizside">
+          <div class="qr" data-qr="lehiaketa.html?r=eso"></div>
+          <div class="teams"></div>
+          <div class="row"><span class="counter" data-votes></span><button class="btn sm confirm" data-clear>Garbitu · Borrar</button></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>8 min.</b> 4 equipos (H, C, N, O). Cada grupo entra por el QR con un móvil o portátil y elige su equipo. Cuando cambias de pregunta, les aparece en la pantalla. Ves al lado qué ha respondido cada equipo (la mayoría si hay varios dispositivos).</p>
+      <p>Al pulsar «Respuesta», los equipos que acertaron suman +1 automáticamente. Puedes corregir con −/+. Si no hay dispositivos, funciona igual a mano alzada.</p>
+      <p>Antes de la charla pulsa «Borrar» para vaciar respuestas y puntos de los ensayos.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="4" data-sym="Ga" data-name="Galderak">
+    <div class="shead"><div class="eyebrow">Amaiera · Final</div></div>
+    <div class="sbody">
+      <div class="cols">
+        <div style="display:grid;gap:calc(var(--u)*2)">
+          <h1 class="thanks"><span class="eu">Galderarik?</span><span class="es">¿Preguntas?</span></h1>
+          <p class="lead"><span class="eu">Edozer: fisika, sendagaiak, unibertsitatea, ordenagailuak…</span><span class="es">Lo que sea: física, medicamentos, universidad, ordenadores…</span></p>
+          <h2 style="color:var(--acc)"><span class="eu">Eskerrik asko!</span><span class="es">¡Gracias!</span></h2>
+        </div>
+        <div class="molbox"><canvas data-mol="caffeine" aria-label="Kafeina"></canvas><div class="molcap">kafeina · C₈H₁₀N₄O₂</div></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>4 min.</b> Si nadie pregunta: «¿Quién ha tomado alguna vez un ibuprofeno? Alguien diseñó esa llave».</p>
+    </aside>
+  </section>
+</div>
+
+<!-- ================= 2. BATXILERGOA ================= -->
+<div class="deck" id="deck-bach" hidden>
+
+  <section class="slide" data-min="1" data-sym="Ha" data-name="Hasiera">
+    <div class="shead"><div class="eyebrow">2. Batxilergoa · 2º Bachillerato</div></div>
+    <div class="sbody">
+      <div class="cols">
+        <div style="display:grid;gap:calc(var(--u)*2.4)">
+          <h1><span class="eu">17 urterekin inork esan ez zidana</span><span class="es">Lo que nadie me contó a los 17</span></h1>
+          <div class="txt"><b>Martin Fuentetaja Leza</b>
+            <span class="eu">Fisika · Zientzia eta Teknologia Kuantikoa · Doktoretza DIPCn: kimika konputazionala</span>
+            <span class="es">Física · Ciencia y Tecnología Cuántica · Doctorado en el DIPC: química computacional</span></div>
+        </div>
+        <div class="molbox"><canvas data-mol="paracetamol" aria-label="Parazetamola"></canvas><div class="molcap">parazetamola · C₈H₉NO₂</div></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>1 min.</b> «Esto no es una clase, es una conversación. Lo que os cuente es mi experiencia, sin filtro».</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="2" data-sym="Pa" data-name="Galdera bidali">
+    <div class="shead"><h2><span class="eu">Idatzi zure galdera</span><span class="es">Escribe tu pregunta</span></h2></div>
+    <div class="sbody">
+      <div class="txanda">
+        <div class="qr" data-qr="galderak.html?r=bach"></div>
+        <div style="display:grid;gap:calc(var(--u)*2.2)">
+          <p class="lead"><span class="eu"><span class="mark">Izenik gabe.</span> Edozer: karrera, notak, dirua, beldurrak, unibertsitateko bizitza…</span><span class="es">Sin nombre. Lo que sea: la carrera, notas, dinero, miedos, la vida en la universidad…</span></p>
+          <p class="txt"><span class="eu">Mugikorrarekin edo ordenagailuarekin. Nahi adina galdera. Amaieran irakurriko ditut.</span><span class="es">Con el móvil o el portátil. Todas las que quieras. Las leeré al final.</span></p>
+          <div class="row" style="align-items:baseline;gap:16px"><span class="bignum" data-qcount="bach">0</span><span class="txt"><span class="eu">galdera jasota</span><span class="es">preguntas recibidas</span></span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>2 min.</b> Que escaneen el QR. No esperes a que acaben: pueden seguir enviando durante toda la charla, y el contador sube solo. Las preguntas no se ven hasta el final (salen borrosas y las destapas tú).</p>
+      <p>Plan B si no hay móviles: papelitos y una bolsa.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="4" data-sym="Es" data-name="Eskua altxa">
+    <div class="shead"><h2><span class="eu">Eskua altxa</span><span class="es">Levanta la mano</span></h2></div>
+    <div class="sbody">
+      <div class="cols" style="align-items:start">
+        <div class="hands">
+          <div class="step"><span class="hand">✋</span><span><span class="eu">Badakit zer ikasi nahi dudan.</span><span class="es">Sé lo que quiero estudiar.</span></span></div>
+          <div class="step"><span class="hand">✋</span><span><span class="eu">Bi edo hiru aukeraren artean nabil.</span><span class="es">Dudo entre dos o tres opciones.</span></span></div>
+          <div class="step"><span class="hand">✋</span><span><span class="eu">Ez dakit batere.</span><span class="es">No tengo ni idea.</span></span></div>
+          <div class="step"><span class="hand">✋</span><span><span class="eu">Ikasten dudanean lan egingo dudala uste dut.</span><span class="es">Creo que trabajaré de lo que estudie.</span></span></div>
+        </div>
+        <div class="step" style="display:grid;gap:calc(var(--u)*1.6)" data-stats></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>4 min.</b> Cada → muestra una frase; que levanten la mano. Comenta los números («casi la mitad duda, perfecto»).</p>
+      <p>El último → muestra los datos del Ministerio: dejar o cambiar de carrera es muy habitual. Mensaje: no es un fracaso, es parte del camino.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="7" data-sym="Bi" data-name="Nire bidea">
+    <div class="shead"><h2><span class="eu">Nire bidea ez zen zuzena izan</span><span class="es">Mi camino no fue recto</span></h2></div>
+    <div class="sbody">
+      <div class="tl" data-timeline><svg viewBox="0 20 1000 275" role="group" aria-label="Ibilbidea"></svg></div>
+      <div class="tldetail" aria-live="polite"></div>
+    </div>
+    <aside class="notes">
+      <p><b>7 min.</b> Cada → mueve la partícula al siguiente punto de la trayectoria (← vuelve atrás). Solo al llegar a «¿Y después?», → pasa a «Dónde trabajo». También puedes hacer clic en un punto. Las fotos se cargan de <code>img/bidea-1.jpg</code> … <code>img/bidea-5.jpg</code>. Por cada etapa, una anécdota real:</p>
+      <ul>
+        <li><b>Bachillerato:</b> ¿por qué Física? ¿Dudaste?</li>
+        <li><b>Grado:</b> el golpe de primero, la asignatura más dura y la favorita.</li>
+        <li><b>Máster:</b> por qué cuántica.</li>
+        <li><b>Doctorado (DIPC):</b> cómo acabaste en fármacos siendo físico. Qué es un contrato predoctoral.</li>
+        <li><b>¿Y después?:</b> lo que te planteas.</li>
+      </ul>
+      <p>Incluye <b>al menos un tropiezo o una duda real</b>.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="2" data-sym="Dp" data-name="DIPC">
+    <div class="shead"><h2><span class="eu">Non lan egiten dut?</span><span class="es">¿Dónde trabajo?</span></h2></div>
+    <div class="sbody">
+      <div class="cols" style="align-items:start">
+        <div style="display:grid;gap:calc(var(--u)*1.6)">
+          <figure class="photo" style="--ar:16/9"><div class="frame" data-file="img/dipc.jpg"><img src="img/dipc.jpg" alt="DIPC eraikina, Donostia" onerror="this.closest('.photo').classList.add('missing')"></div><figcaption data-credit="dipc"></figcaption></figure>
+          <h3><span class="eu">DIPC · Donostia International Physics Center</span></h3>
+          <p class="txt"><span class="eu">Fisikako ikerketa-zentroa, Donostian. Mundu osoko ikertzaileak eta superordenagailuak.</span><span class="es">Centro de investigación en física, en Donostia. Investigadores de todo el mundo y superordenadores.</span></p>
+        </div>
+        <div style="display:grid;gap:calc(var(--u)*1.6)">
+          <figure class="photo" style="--ar:16/9"><div class="frame" data-file="img/ibm-quantum.jpg"><img src="img/ibm-quantum.jpg" alt="IBM ordenagailu kuantikoa" onerror="this.closest('.photo').classList.add('missing')"></div><figcaption data-credit="ibm"></figcaption></figure>
+          <h3><span class="eu">Ordenagailu kuantikoa Donostian</span><span class="es">Un ordenador cuántico en Donostia</span></h3>
+          <p class="txt"><span class="eu">2025eko urria: Europako lehen <b>IBM Quantum System Two</b>, 156 qubitekin. Masterrean ikasi nuen fisika bera.</span><span class="es">Octubre de 2025: el primer IBM Quantum System Two de Europa, con 156 cúbits. La misma física que estudié en el máster.</span></p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>2 min.</b> Ojo: el IBM Quantum System Two está en el IBM-Euskadi Quantum Computational Center, no es «del DIPC». Verifica la relación concreta antes de afirmarla.</p>
+      <p>Mensaje: en Donostia hay ciencia puntera; no hace falta irse fuera para investigar a alto nivel.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="Fk" data-name="Fisika→kimika">
+    <div class="shead"><h2><span class="eu">Zergatik diseinatzen ditu fisikari batek sendagaiak?</span><span class="es">¿Por qué un físico diseña medicamentos?</span></h2></div>
+    <div class="sbody">
+      <div class="cols">
+        <div style="display:grid;gap:calc(var(--u)*2.4);justify-items:start">
+          <div class="eq" aria-label="H psi berdin E psi"><span class="hat">H</span>ψ = <i>E</i>ψ</div>
+          <div class="ladder"><span>Fisika</span><i>→</i><span>Kimika</span><i>→</i><span>Biologia</span><i>→</i><span>Medikuntza</span></div>
+        </div>
+        <div style="display:grid;gap:calc(var(--u)*2.2)">
+          <p class="lead"><span class="eu">Molekulak <span class="mark">mekanika kuantikoaren</span> legeen arabera portatzen dira.</span><span class="es">Las moléculas se comportan según las leyes de la mecánica cuántica.</span></p>
+          <p class="lead"><span class="eu">Simulatzeko fisika, matematika eta programazioa behar dira.</span><span class="es">Para simularlas hacen falta física, matemáticas y programación.</span></p>
+          <p class="quote step"><span class="eu">P. Dirac, 1929: kimika osoaren oinarrizko legeak ezagunak dira; zaila ekuazioak ebaztea da.</span><span class="es">P. Dirac, 1929: las leyes básicas de toda la química ya se conocen; lo difícil es resolver las ecuaciones.</span></p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> La ecuación de Schrödinger. La física sirve para la química, la biología y la medicina. Frase de Dirac (1929) parafraseada: «Casi 100 años después seguimos intentando resolverlas. Para eso están los superordenadores… y quizá los cuánticos».</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="Or" data-name="Orbitalak">
+    <div class="shead"><h2><span class="eu">Elektroiak ez dira bolatxoak</span><span class="es">Los electrones no son bolitas</span></h2></div>
+    <div class="sbody">
+      <div class="orbwrap" data-orbitals>
+        <div class="orbbox"><canvas aria-label="Orbitalen probabilitate-hodeia"></canvas><span class="ax">ebakidura xz · corte xz</span></div>
+        <div style="display:grid;gap:calc(var(--u)*2)">
+          <div class="row orbbtns"></div>
+          <p class="lead"><span class="eu"><b>Orbital</b> bat elektroia aurkitzeko probabilitate-hodeia da. Puntu bakoitza neurketa bat da.</span><span class="es">Un orbital es la nube de probabilidad de encontrar el electrón. Cada punto es una medición.</span></p>
+          <p class="txt"><span class="eu">Kolorea uhin-funtzioaren zeinua da: <b style="color:var(--n)">+</b> urdina, <b style="color:var(--o)">−</b> gorria.</span><span class="es">El color es el signo de la función de onda: + azul, − rojo.</span></p>
+          <p class="txt"><span class="eu">Bi atomoren orbitalak gainjartzen direnean → <span class="mark">lotura kobalentea</span> (H₂).</span><span class="es">Cuando se solapan los orbitales de dos átomos → enlace covalente (H₂).</span></p>
+          <p class="src orbinfo"></p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> En 2º de Bachillerato han visto orbitales en Química (s, p, d) como «dibujos». Aquí ven de dónde salen: soluciones de la ecuación de Schrödinger del átomo de hidrógeno. Los puntos aparecen uno a uno como si midiéramos la posición del electrón muchas veces.</p>
+      <p>Recorre 1s → 2s (tiene un nodo: un anillo donde nunca está) → 2p (dos lóbulos de signo opuesto) → 3d. Termina con H₂: el orbital enlazante (σ) acumula electrones entre los núcleos = enlace covalente. El antienlazante (σ*) tiene un nodo en medio.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="In" data-name="Interakzioak">
+    <div class="shead"><h2><span class="eu">Nola «itsasten» zaio sendagaia proteinari?</span><span class="es">¿Cómo se «pega» el fármaco a la proteína?</span></h2></div>
+    <div class="sbody">
+      <div style="display:grid;gap:10px;width:min(100%,1150px,calc(58vh*1.9));justify-self:center">
+        <div class="chart" data-interactions></div>
+        <p class="src">Balio tipikoak, gutxi gorabehera, uretan (eskala logaritmikoa) · Valores típicos aproximados en agua (escala logarítmica)</p>
+      </div>
+      <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start">
+        <div style="display:contents">
+          <p class="txt"><span class="eu"><b>Kobalenteak:</b> elektroiak partekatzen dira. Oso indartsuak: molekula bera eusten dute.</span><span class="es">Covalentes: se comparten electrones. Muy fuertes: sostienen la propia molécula.</span></p>
+          <p class="txt"><span class="eu"><b>Ez-kobalenteak:</b> ahulak eta itzulgarriak. Asko batera → sendagaia itsatsi eta, gero, askatu egiten da.</span><span class="es">No covalentes: débiles y reversibles. Muchas a la vez → el fármaco se pega y luego se suelta.</span></p>
+          <p class="txt step"><span class="eu">Jokoan: <b>+ eta −</b> = ioi-zubia; ukipenak = van der Waals.</span><span class="es">En el juego: + y − = puente salino; los contactos = van der Waals.</span></p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> Escala logarítmica: cada marca es ×10. Un enlace covalente es ~100 veces más fuerte que un puente de hidrógeno.</p>
+      <p>La banda discontinua es la energía total típica de un buen fármaco (≈ 10–15 kcal/mol): la suma de muchas interacciones débiles. Por eso un fármaco se une y se suelta (y el cuerpo puede eliminarlo).</p>
+      <p>Tu trabajo (FEP/RBFE) consiste en calcular esa energía total con precisión de ~1 kcal/mol antes de sintetizar la molécula.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="2" data-sym="De" data-name="Demoa">
+    <div class="shead"><h2><span class="eu">Horrela ikusten da nire lana</span><span class="es">Así se ve mi trabajo</span></h2></div>
+    <div class="sbody">
+      <div class="dockwrap" data-dockui>
+        <div class="cbox" style="--ar:1000/600"><canvas data-dock="game" aria-label="Docking jokoa"></canvas></div>
+        <div class="panel">
+          <div class="lbl">Molekula · Molécula</div>
+          <div class="ligs"></div>
+          <div class="row"><button class="btn sm" data-rot="-1" aria-label="Biratu ezkerrera">⟲</button><button class="btn sm" data-rot="1" aria-label="Biratu eskuinera">⟳</button><button class="btn sm" data-reset>Berriz · Reiniciar</button></div>
+          <div class="lbl">Lotura-energia · Energía de unión</div>
+          <div class="energy">0,0<small>kcal/mol</small></div>
+          <div><div class="gauge"><i></i></div><div class="gauge-l"><span>txarra · mala</span><span>ona · buena</span></div></div>
+          <div class="status"></div>
+          <button class="btn primary" data-auto>Ordenagailuak bila dezala<span class="es" style="color:inherit;opacity:.85">Que busque el ordenador</span></button>
+          <div class="counter"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>2 min.</b> Caricatura 2D del <i>docking</i>. Arrastra la A, luego deja que el ordenador busque (~45.000 posiciones). En tu doctorado vas más allá: dinámica molecular y energía libre (FEP/RBFE).</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="2" data-sym="Tx" data-name="Zuen txanda">
+    <div class="shead"><h2><span class="eu">Zuen txanda!</span><span class="es">¡Os toca!</span></h2></div>
+    <div class="sbody">
+      <div class="txanda">
+        <div class="qr" data-qr="jokoa.html?r=bach"></div>
+        <div class="board" data-board="bach">
+          <div class="row" style="justify-content:space-between"><span class="lbl">Sailkapena · Clasificación</span><span class="counter" data-players></span></div>
+          <ol></ol>
+          <div class="row"><button class="btn sm confirm" data-clear>Garbitu · Borrar</button></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>2 min.</b> Que jueguen mientras sigues hablando; vuelve a esta diapositiva antes de las preguntas para ver quién ganó.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="Eg" data-name="Egun bat">
+    <div class="shead"><h2><span class="eu">Nire egun arrunt bat</span><span class="es">Un día normal</span></h2></div>
+    <div class="sbody">
+      <div class="daystrip" data-day></div>
+      <div class="legend" data-daylegend></div>
+      <div class="simbuild" data-simbuild>
+        <div class="simview"></div>
+        <div class="simside">
+          <p class="eyebrow">Simulazio bat prestatzen · Preparando una simulación</p>
+          <ol class="simsteps"></ol>
+          <p class="src">Nire simulazioak · Mis simulaciones (PyMOL). → hurrengo urratsa · siguiente paso</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> Primero la franja del día (el horario es un ejemplo: ajústalo en <code>js/talk.js</code>, constante <code>DAY</code>).</p>
+      <p>Después, con → vas montando la simulación paso a paso: 1) la proteína átomo a átomo; 2) su estructura en hélices (dos cadenas, naranja y amarilla); 3) el fármaco en su bolsillo; 4) el agua; 5) los iones; 6) el vídeo de la simulación en marcha. Cuando termina el vídeo, → pasa a la siguiente diapositiva.</p>
+      <p>Frase: «Para el ordenador, la proteína no está sola: está rodeada de miles de moléculas de agua y de sal, como dentro de tu cuerpo. Y todo eso se mueve».</p>
+      <p>Comprueba los textos: ¿las dos cadenas son el dímero de ARC? ¿Los iones son Na⁺/K⁺ y Cl⁻?</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="3" data-sym="Mi" data-name="Mitoak">
+    <div class="shead"><h2><span class="eu">Mitoa ala egia?</span><span class="es">¿Mito o verdad?</span></h2></div>
+    <div class="sbody">
+      <div class="flips">
+        <button class="flip myth"><div class="in"><div class="f"><p><span class="eu">Fisika ikasteko matematikan jenio izan behar duzu.</span><span class="es">Para estudiar Física tienes que ser un genio de las mates.</span></p><span class="ask">MITOA ALA EGIA? · ¿MITO O VERDAD?</span></div><div class="b"><span class="verdict">Mitoa · Mito</span><p><span class="eu">Talentua baino konstantzia gehiago behar da.</span><span class="es">Hace falta más constancia que talento.</span></p></div></div></button>
+        <button class="flip myth"><div class="in"><div class="f"><p><span class="eu">Fisikariak irakasle edo ikertzaile bakarrik izan daitezke.</span><span class="es">Los físicos solo pueden ser profes o investigadores.</span></p><span class="ask">MITOA ALA EGIA? · ¿MITO O VERDAD?</span></div><div class="b"><span class="verdict">Mitoa · Mito</span><p><span class="eu">Datu-zientzia, energia, finantzak, osasuna, softwarea, industria…</span><span class="es">Ciencia de datos, energía, finanzas, salud, software, industria…</span></p></div></div></button>
+        <button class="flip truth"><div class="in"><div class="f"><p><span class="eu">Doktoretza egiten duzunean soldata kobratzen duzu.</span><span class="es">Durante el doctorado cobras un sueldo.</span></p><span class="ask">MITOA ALA EGIA? · ¿MITO O VERDAD?</span></div><div class="b"><span class="verdict">Egia · Verdad</span><p><span class="eu">Kontratu predoktorala da: lana da, eta kotizatu egiten duzu.</span><span class="es">Es un contrato predoctoral: es un trabajo y cotizas.</span></p></div></div></button>
+        <button class="flip truth"><div class="in"><div class="f"><p><span class="eu">Lehen urtean ikasgairen bat gainditu gabe uztea oso ohikoa da.</span><span class="es">Suspender alguna en primero es muy habitual.</span></p><span class="ask">MITOA ALA EGIA? · ¿MITO O VERDAD?</span></div><div class="b"><span class="verdict">Egia · Verdad</span><p><span class="eu">Erritmo aldaketa handia da. Ez da amaiera.</span><span class="es">El cambio de ritmo es grande. No es el final.</span></p></div></div></button>
+        <button class="flip myth"><div class="in"><div class="f"><p><span class="eu">Karrera aukeratzean bizitza osorako erabakitzen duzu.</span><span class="es">Al elegir carrera decides para toda la vida.</span></p><span class="ask">MITOA ALA EGIA? · ¿MITO O VERDAD?</span></div><div class="b"><span class="verdict">Mitoa · Mito</span><p><span class="eu">Fisika ikasi nuen, eta orain sendagaiak diseinatzen ditut.</span><span class="es">Estudié Física y ahora diseño medicamentos.</span></p></div></div></button>
+        <button class="flip truth"><div class="in"><div class="f"><p><span class="eu">Gaur egun, programatzen jakitea ia zientzia guztietan da baliagarria.</span><span class="es">Hoy, saber programar es útil en casi todas las ciencias.</span></p><span class="ask">MITOA ALA EGIA? · ¿MITO O VERDAD?</span></div><div class="b"><span class="verdict">Egia · Verdad</span><p><span class="eu">Ez da informatikarien kontua bakarrik.</span><span class="es">No es solo cosa de informáticos.</span></p></div></div></button>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>3 min.</b> Lee cada tarjeta, votan a mano alzada y la giras. Añade un ejemplo personal. Sueldo predoctoral: di tu cifra aproximada si te sientes cómodo.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="13" data-sym="Zg" data-name="Zuen galderak">
+    <div class="shead"><h2><span class="eu">Zuen galderak</span><span class="es">Vuestras preguntas</span></h2></div>
+    <div class="sbody">
+      <div class="zg">
+        <div style="display:grid;gap:12px;min-width:0" data-qwall="bach">
+          <div class="row" style="justify-content:space-between">
+            <span class="txt"><b data-qn>0</b> <span class="eu" style="display:inline">galdera</span> · <i style="color:var(--ink-2)">preguntas</i></span>
+            <span class="row"><button class="btn sm" data-showall>Erakutsi denak · Mostrar todas</button><button class="btn sm confirm" data-clear>Garbitu · Borrar</button></span>
+          </div>
+          <div class="qwall"></div>
+          <p class="src">Sakatu txartel bat irakurtzeko · Pulsa una tarjeta para leerla (otra vez: marcar como leída)</p>
+        </div>
+        <div style="display:grid;gap:16px">
+          <div class="wheel" data-roulette>
+            <div class="eyebrow">Galdera bat zoriz · Una pregunta al azar</div>
+            <div class="qq" aria-live="polite"><span class="eu">…</span><span class="es">Pulsa el botón</span></div>
+            <div class="row"><button class="btn primary" data-spin>Biratu · Girar</button><span class="counter" data-left></span></div>
+          </div>
+          <div class="qr" data-qr="galderak.html?r=bach" style="justify-items:start"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>13 min. El centro de la charla.</b> Las preguntas llegan borrosas para que puedas leerlas antes de mostrarlas (por si alguna no es apropiada). Pulsa una para destaparla y otra vez para marcarla como leída.</p>
+      <p>Prepara tus respuestas a: nota de corte de Física, sueldos (predoc, postdoc, empresa), Erasmus, ¿hay que irse fuera?, ¿la IA os va a sustituir?</p>
+      <p>Si hay silencio, «Girar» saca una pregunta típica.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-min="2" data-sym="Ak" data-name="Aholkuak">
+    <div class="shead"><h2><span class="eu">Hiru aholku</span><span class="es">Tres consejos</span></h2></div>
+    <div class="sbody">
+      <div class="cols" style="align-items:end">
+        <div class="tips">
+          <div class="step"><span class="n">1</span><h3><span class="eu">Aukeratu jakin-mina pizten dizuna.</span><span class="es">Elige lo que te despierte curiosidad.</span></h3></div>
+          <div class="step"><span class="n">2</span><h3><span class="eu">Galdetu: ikasleei, irakasleei, ikertzaileei.</span><span class="es">Pregunta a estudiantes, profesores, investigadores.</span></h3></div>
+          <div class="step"><span class="n">3</span><h3><span class="eu">Bidea alda daiteke. Ez da porrota.</span><span class="es">El camino puede cambiar. No es un fracaso.</span></h3></div>
+        </div>
+        <h1 class="thanks step" style="color:var(--acc)"><span class="eu">Eskerrik asko!</span><span class="es">¡Gracias!</span></h1>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><b>2 min.</b> Un consejo por cada →. Despedida: cómo contactarte (a través del profesor).</p>
+    </aside>
+  </section>
+</div>
+</div>
+
+<div id="notes" hidden></div>
+
+<div id="guion" class="overlay" hidden>
+  <div class="gin">
+    <div class="top">
+      <h2>Guion</h2>
+      <div class="gtabs"><button class="btn sm" data-g="eso">DBH 3</button><button class="btn sm" data-g="bach">2. Batx</button><button class="btn sm primary" data-gclose>Cerrar (G)</button></div>
+    </div>
+    <div id="glist"></div>
+  </div>
+</div>
+
+<div id="login" class="overlay" hidden>
+  <div class="gin login">
+    <h2>Modo ponente</h2>
+    <p class="txt" id="loginmsg"></p>
+    <form id="loginform" class="field" style="gap:12px">
+      <label class="lbl" for="lg-email">Email</label><input id="lg-email" type="email" autocomplete="username" required>
+      <label class="lbl" for="lg-pw">Contraseña</label><input id="lg-pw" type="password" autocomplete="current-password" required>
+      <div class="row"><button class="btn primary">Entrar</button><button class="btn sm" type="button" data-lclose>Cerrar</button><button class="btn sm" type="button" id="logout" hidden>Salir</button></div>
+      <p class="note" id="lgerr"></p>
+    </form>
+  </div>
+</div>
+
+<nav id="bar" hidden>
+  <button data-act="home" title="Inicio (Esc)">⌂</button>
+  <span id="deckname" class="hide-s"></span>
+  <button data-act="prev" title="Anterior (←)">◀</button>
+  <div id="prog"><i></i></div>
+  <button data-act="next" title="Siguiente (→)">▶</button>
+  <span id="count"></span>
+  <button id="timer" title="Clic para reiniciar el cronómetro">00:00</button>
+  <button id="conn" data-act="conn" title="Conexión en directo"><i></i><span>…</span></button>
+  <button data-act="notes" aria-pressed="false" title="Notas (N)">Notas</button>
+  <button data-act="guion" class="hide-s" title="Guion (G)">Guion</button>
+  <button data-act="fs" class="hide-s" title="Pantalla completa (F)">⤢</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/live.js"></script>
+<script src="js/sci.js"></script>
+<script src="js/talk.js"></script>
+</body>
+</html>

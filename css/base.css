@@ -1,0 +1,101 @@
+/* Shared look: projected lab notebook. Graph-paper ground, periodic-table tiles,
+   CPK element colours as the palette. Single light theme on purpose (projects best). */
+:root{
+  color-scheme: light;
+  --paper:#F2F4F6; --paper-2:#E3E8ED; --prot:#D5DEE7; --ink:#16212B; --ink-2:#506070;
+  --grid:rgba(22,33,43,.065);
+  --c:#3B4752; --o:#D9473F; --n:#2B57C9; --s:#E3A919; --ok:#1F8A5B; --v:#7A4FC2;
+  --acc:var(--ink);
+  --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --u:min(1vw, 1.72vh);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;}
+body[data-deck="eso"]{--acc:var(--o)}
+body[data-deck="bach"]{--acc:var(--n)}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+
+.eu{display:block}
+.es{display:block;font-family:var(--body);font-style:italic;font-weight:400;color:var(--ink-2);font-size:.66em;letter-spacing:0;margin-top:.2em;text-wrap:pretty}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:max(12px,calc(var(--u)*1.15));letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.mark{background:linear-gradient(transparent 58%,rgba(227,169,25,.55) 58%);padding:0 .08em}
+
+.btn{cursor:pointer;font-family:var(--display);font-weight:700;font-size:max(15px,calc(var(--u)*1.55));border:2px solid var(--ink);background:var(--paper);
+  padding:.45em .95em;border-radius:4px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s, box-shadow .1s;line-height:1.1}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--acc);color:var(--paper)}
+.btn.sm{font-size:max(13px,calc(var(--u)*1.25));padding:.35em .7em}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* periodic tile */
+.tile{--tc:var(--acc);flex:none;width:max(64px,calc(var(--u)*7.4));aspect-ratio:1;border:2px solid var(--tc);background:var(--paper);
+  display:grid;grid-template-rows:auto 1fr auto;padding:5px 7px;position:relative}
+.tile .z,.tile .m{font-family:var(--mono);font-size:max(10px,calc(var(--u)*1.05));line-height:1}
+.tile .m{position:absolute;top:5px;right:7px;color:var(--ink-2)}
+.tile .sym{font-family:var(--display);font-weight:800;font-size:max(26px,calc(var(--u)*3.1));line-height:1;align-self:center;color:var(--tc)}
+.tile .nm{font-family:var(--mono);font-size:max(9px,calc(var(--u)*.95));line-height:1.05;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* options (polls, quiz) */
+.opt{cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;
+  border:2px solid var(--ink);background:var(--paper);padding:.5em .7em;border-radius:4px;font-size:max(16px,calc(var(--u)*1.75));transition:opacity .25s, background .25s}
+.opt>b{font-family:var(--mono);font-size:.85em;width:1.7em;height:1.7em;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%}
+.opt .es{font-size:.78em}
+.opt .cnt{font-family:var(--mono);font-weight:600;font-size:.85em;font-variant-numeric:tabular-nums}
+.opt.picked{background:var(--paper-2);box-shadow:inset 0 0 0 2px var(--ink)}
+.revealed .opt[data-ok]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.revealed .opt[data-ok] .es{color:#E8F5EE}
+.revealed .opt[data-ok]>b{border-color:#fff}
+.revealed .opt:not([data-ok]){opacity:.38}
+
+/* docking panel */
+.cbox{position:relative;width:min(100%,calc(62vh*var(--ar)));aspect-ratio:var(--ar);justify-self:center}
+.cbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{display:grid;gap:14px;align-content:start}
+.panel .lbl,.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.energy{font-family:var(--mono);font-weight:600;font-size:max(30px,calc(var(--u)*4.2));line-height:1;font-variant-numeric:tabular-nums}
+.energy small{font-size:.38em;font-weight:400;color:var(--ink-2);margin-left:.3em}
+.gauge{height:14px;border:2px solid var(--ink);background:linear-gradient(90deg,#F4C7C3 0%,var(--paper) 22%,#CBE8D9 100%);position:relative}
+.gauge i{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--ink);left:0;transition:left .12s}
+.gauge-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.status{font-family:var(--display);font-weight:700;font-size:max(17px,calc(var(--u)*1.9));line-height:1.15;min-height:2.6em}
+.status.bad{color:var(--o)} .status.good{color:var(--ok)}
+.ligs{display:flex;gap:8px;flex-wrap:wrap}
+.ligs .btn{min-width:2.6em}
+.hint{font-size:13px;color:var(--ink-2);line-height:1.35}
+.counter{font-family:var(--mono);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;min-height:1.3em}
+
+/* student pages */
+.stu{max-width:640px;margin:0 auto;min-height:100vh;display:grid;align-content:start;gap:18px;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stu-head{display:flex;gap:14px;align-items:center}
+.stu-head .tile{width:64px}
+.stu-head .tile .sym{font-size:26px}
+.stu h1{font-size:clamp(26px,7vw,38px)}
+.field{display:grid;gap:6px}
+.field input,.field textarea{font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:4px;padding:.55em .7em;background:#fff;color:var(--ink);width:100%}
+.field textarea{min-height:140px;resize:vertical}
+.note{font-size:14px;color:var(--ink-2);line-height:1.4}
+.toast{font-family:var(--display);font-weight:700;color:var(--ok);font-size:18px;min-height:1.3em}
+.teampick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teampick button{cursor:pointer;display:grid;justify-items:center;gap:6px;padding:14px 8px;border:2px solid var(--ink);background:var(--paper);border-radius:4px;font-family:var(--display);font-weight:700;font-size:17px}
+.teampick button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink);background:var(--paper-2)}
+.el{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:14px;border:2px solid var(--ink)}
+.livechip{font-family:var(--mono);font-size:12px;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}
+.livechip i{width:8px;height:8px;border-radius:50%;background:var(--ink-2)}
+.livechip.on i{background:var(--ok)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

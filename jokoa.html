@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sartu giltza! · Docking jokoa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<style>
+.board{display:grid;gap:6px;border-top:3px solid var(--ink);padding-top:10px}
+.board ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.board li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;font-family:var(--mono);font-size:15px;align-items:center}
+.board li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--display);font-weight:700}
+.board li.me{background:rgba(227,169,25,.35)}
+.best{font-family:var(--mono);font-size:15px}
+.stu .cbox{width:100%}
+</style>
+</head>
+<body data-deck="eso">
+<main class="stu" data-dockui>
+  <div class="stu-head">
+    <div class="tile" style="--tc:var(--o)"><span class="z">5</span><span class="sym">Jo</span><span class="nm">Jokoa</span></div>
+    <h1><span class="eu">Sartu giltza!</span><span class="es">¡Encaja la llave!</span></h1>
+  </div>
+  <div class="field">
+    <label class="lbl" for="nick">Ezizena · Apodo</label>
+    <input id="nick" maxlength="20" autocomplete="off" placeholder="adib. Kafeina99">
+    <p class="note">Ez jarri zure izen-abizenak. · No pongas tu nombre y apellidos.</p>
+  </div>
+  <div class="cbox" style="--ar:1000/600"><canvas id="cv" aria-label="Docking jokoa"></canvas></div>
+  <div class="panel">
+    <div class="row"><span class="lbl">Molekula · Molécula</span><div class="ligs"></div></div>
+    <div class="field"><label class="lbl" for="rot">Biratu · Girar</label><input type="range" id="rot" min="-180" max="180" step="1" value="66" style="width:100%;accent-color:var(--o);height:32px"></div>
+    <div class="row"><button class="btn sm" data-reset>Berriz · Reiniciar</button></div>
+    <div class="energy">0,0<small>kcal/mol</small></div>
+    <div><div class="gauge"><i></i></div><div class="gauge-l"><span>txarra · mala</span><span>ona · buena</span></div></div>
+    <div class="status"></div>
+    <p class="best" id="best">Zure onena · Tu mejor marca: —</p>
+    <p class="hint">Arrastatu molekula proteinaren zulora. Zenbat eta negatiboagoa, hobeto.<br><i>Arrastra la molécula al hueco de la proteína. Cuanto más negativo, mejor.</i></p>
+  </div>
+  <section class="board">
+    <div class="row" style="justify-content:space-between"><span class="lbl">Sailkapena · Clasificación</span><span class="livechip" id="live"><i></i><span>…</span></span></div>
+    <ol id="top"></ol>
+  </section>
+</main>
+<script src="js/firebase-config.js"></script>
+<script src="js/live.js"></script>
+<script src="js/sci.js"></script>
+<script>
+(async()=>{
+const {fmt}=SCI;
+const room=(new URLSearchParams(location.search).get('r')||'eso').replace(/[^a-z]/g,'')||'eso';
+document.body.dataset.deck=room==='bach'?'bach':'eso';
+const nick=document.getElementById('nick');
+try{nick.value=localStorage.getItem('fisika-nick')||'';}catch(_){}
+nick.addEventListener('input',()=>{try{localStorage.setItem('fisika-nick',nick.value)}catch(_){};if(best<0)queue();});
+let best=0,bestLig='',timer=null;
+const bestEl=document.getElementById('best');
+const live=await Live.init();
+const chip=document.getElementById('live');
+chip.classList.add('on');chip.lastElementChild.textContent=Live.mode==='local'?'ensayo local':'zuzenean · en directo';
+function queue(){clearTimeout(timer);timer=setTimeout(send,700);}
+async function send(){const name=nick.value.trim();if(!name){nick.focus();nick.style.borderColor='var(--o)';return;}
+  nick.style.borderColor='';
+  try{await Live.set(`rooms/${room}/dock/${Live.uid}`,{name:name.slice(0,20),best:Math.round(best*10)/10,lig:bestLig,t:Date.now()});}catch(e){console.warn(e);}}
+const dock=new SCI.Dock(document.getElementById('cv'),'game',{onScore:(r,kind,manual)=>{
+  if(manual&&!r.clash&&r.E<best-0.05){best=r.E;bestLig=kind;bestEl.textContent=`Zure onena · Tu mejor marca: ${fmt(best)} kcal/mol (${kind})`;queue();}}});
+dock.start();
+const rot=document.getElementById('rot');
+const syncRot=()=>{rot.value=Math.round(((dock.pose.t*180/Math.PI+540)%360)-180);};
+rot.addEventListener('input',()=>{dock.stopSearch();dock.pose.t=rot.value*Math.PI/180;dock.update(true);});
+document.querySelector('[data-reset]').addEventListener('click',syncRot);
+document.querySelectorAll('.ligs .btn').forEach(b=>b.addEventListener('click',syncRot));
+syncRot();
+const top=document.getElementById('top');
+Live.on(`rooms/${room}/dock`,v=>{const rows=Object.entries(v||{}).map(([id,x])=>({id,...x})).filter(x=>typeof x.best==='number').sort((a,b)=>a.best-b.best).slice(0,5);
+  top.replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');if(x.id===Live.uid)li.className='me';
+    const a=document.createElement('span');a.textContent=i+1+'.';const n=document.createElement('span');n.className='n';n.textContent=x.name;const e=document.createElement('span');e.textContent=fmt(x.best);
+    li.append(a,n,e);return li;}));});
+})();
+</script>
+</body>
+</html>

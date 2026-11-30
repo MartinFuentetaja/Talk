@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && ($room === 'eso' || $room === 'bach')",
+        ".write": "auth != null && auth.provider === 'password' && auth.token.email === 'CAMBIA_ESTO@ejemplo.com'",
+        "quiz": {
+          "answers": {
+            "$q": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('quiz/state/reveal').val() !== true",
+                ".validate": "newData.hasChildren(['team','opt','t']) && newData.child('team').isString() && newData.child('team').val().matches(/^[HCNO]$/) && newData.child('opt').isNumber() && newData.child('opt').val() >= 0 && newData.child('opt').val() <= 2"
+              }
+            }
+          }
+        },
+        "questions": {
+          "$id": {
+            ".write": "auth != null && !data.exists()",
+            ".validate": "newData.hasChildren(['text','t']) && newData.child('text').isString() && newData.child('text').val().length >= 2 && newData.child('text').val().length <= 280 && newData.child('t').isNumber()"
+          }
+        },
+        "dock": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['name','best','t']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 20 && newData.child('best').isNumber() && newData.child('best').val() >= -14 && newData.child('best').val() <= 0"
+          }
+        }
+      }
+    }
+  }
+}

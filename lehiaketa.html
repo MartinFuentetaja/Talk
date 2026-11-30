@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lehiaketa · Concurso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<style>
+.q{font-family:var(--display);font-weight:800;font-size:clamp(22px,6vw,30px);line-height:1.1}
+.q .es{font-size:.6em}
+.opts{display:grid;gap:10px}
+.wait{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink-2);text-align:center;padding:40px 0}
+.score{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:15px}
+.score b{font-size:24px}
+.fb{font-family:var(--display);font-weight:800;font-size:24px;min-height:1.2em}
+.fb.ok{color:var(--ok)} .fb.ko{color:var(--o)}
+</style>
+</head>
+<body data-deck="eso">
+<main class="stu">
+  <div class="stu-head">
+    <div class="tile" style="--tc:var(--o)"><span class="z">11</span><span class="sym">Le</span><span class="nm">Lehiaketa</span></div>
+    <h1><span class="eu">Lehiaketa!</span><span class="es">¡Concurso!</span></h1>
+  </div>
+  <section id="pick">
+    <p class="lbl" style="margin-bottom:10px">Zure taldea · Tu equipo</p>
+    <div class="teampick" id="teams"></div>
+  </section>
+  <section id="play" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div class="score" id="score"></div>
+      <button class="btn sm" id="change">Taldea aldatu</button>
+    </div>
+    <div id="area" style="display:grid;gap:16px;margin-top:18px"></div>
+  </section>
+  <span class="livechip" id="live"><i></i><span>…</span></span>
+</main>
+<script src="js/firebase-config.js"></script>
+<script src="js/live.js"></script>
+<script src="js/sci.js"></script>
+<script>
+(async()=>{
+const {QUIZ,TEAMS}=SCI;
+const room=(new URLSearchParams(location.search).get('r')||'eso').replace(/[^a-z]/g,'')||'eso';
+const K='fisika-team-'+room;
+let team=null;try{team=localStorage.getItem(K);}catch(_){}
+await Live.init();
+const chip=document.getElementById('live');chip.classList.add('on');chip.lastElementChild.textContent=Live.mode==='local'?'ensayo local':'zuzenean · en directo';
+const teamsEl=document.getElementById('teams'),pick=document.getElementById('pick'),play=document.getElementById('play'),area=document.getElementById('area'),scoreEl=document.getElementById('score');
+TEAMS.forEach(t=>{const b=document.createElement('button');b.innerHTML=`<span class="el" style="background:${t[2]};color:${t[3]}">${t[0]}</span>${t[1]}`;
+  b.onclick=()=>{team=t[0];try{localStorage.setItem(K,team)}catch(_){};show();};teamsEl.appendChild(b);});
+document.getElementById('change').onclick=()=>{team=null;show();};
+let state=null,scores={},mine=null;
+function show(){pick.hidden=!!team;play.hidden=!team;if(team)render();}
+function render(){
+  const t=TEAMS.find(x=>x[0]===team);
+  scoreEl.innerHTML=`<span class="el" style="background:${t[2]};color:${t[3]}">${t[0]}</span><span>${t[1]}</span><b>${scores[team]||0}</b>`;
+  if(!state||state.q==null||!QUIZ[state.q]){area.innerHTML='<p class="wait">Itxaron galderari…<br><i style="font-weight:400;font-size:.8em">Espera a la pregunta…</i></p>';return;}
+  const q=QUIZ[state.q];
+  area.className=state.reveal?'revealed':'';
+  area.innerHTML=`<p class="lbl">Galdera · Pregunta ${state.q+1} / ${QUIZ.length}</p><p class="q"><span class="eu">${q.eu}</span><span class="es">${q.es}</span></p><div class="opts"></div><p class="fb"></p>`;
+  const o=area.querySelector('.opts');
+  q.o.forEach((x,k)=>{const b=document.createElement('button');b.className='opt'+(mine===k?' picked':'');if(k===q.ok)b.dataset.ok='';
+    b.innerHTML=`<b>${'ABC'[k]}</b><span><span class="eu">${x[0]}</span><span class="es">${x[1]}</span></span><span></span>`;
+    b.disabled=!!state.reveal;
+    b.onclick=async()=>{if(state.reveal)return;mine=k;render();try{await Live.set(`rooms/${room}/quiz/answers/${state.q}/${Live.uid}`,{team,opt:k,t:Date.now()});}catch(e){console.warn(e);}};
+    o.appendChild(b);});
+  const fb=area.querySelector('.fb');
+  if(state.reveal){if(mine==null){fb.textContent='Ez duzu erantzun · No has respondido';}else if(mine===q.ok){fb.className='fb ok';fb.textContent='Zuzen! · ¡Correcto!';}else{fb.className='fb ko';fb.textContent='Ia-ia… · Casi…';}}
+}
+let lastQ=null;
+Live.on(`rooms/${room}/quiz/state`,v=>{state=v;if(v&&v.q!==lastQ){lastQ=v.q;mine=null;}if(team)render();});
+Live.on(`rooms/${room}/quiz/scores`,v=>{scores=v||{};if(team)render();});
+show();
+})();
+</script>
+</body>
+</html>

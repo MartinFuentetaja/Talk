@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zure galdera · Tu pregunta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body data-deck="bach">
+<main class="stu">
+  <div class="stu-head">
+    <div class="tile" style="--tc:var(--n)"><span class="z">2</span><span class="sym">Ga</span><span class="nm">Galderak</span></div>
+    <h1><span class="eu">Idatzi zure galdera</span><span class="es">Escribe tu pregunta</span></h1>
+  </div>
+  <p class="note"><b>Izenik gabe.</b> Edozer: karrera, notak, dirua, beldurrak, unibertsitateko bizitza…<br><i>Sin nombre. Lo que sea: la carrera, notas, dinero, miedos, la vida en la universidad…</i></p>
+  <form id="f" class="field">
+    <label class="lbl" for="q">Galdera · Pregunta</label>
+    <textarea id="q" maxlength="280" required></textarea>
+    <div class="row" style="justify-content:space-between"><span class="counter" id="n">0 / 280</span><button class="btn primary" id="send">Bidali · Enviar</button></div>
+  </form>
+  <p class="toast" id="ok" aria-live="polite"></p>
+  <span class="livechip" id="live"><i></i><span>…</span></span>
+</main>
+<script src="js/firebase-config.js"></script>
+<script src="js/live.js"></script>
+<script>
+(async()=>{
+const room=(new URLSearchParams(location.search).get('r')||'bach').replace(/[^a-z]/g,'')||'bach';
+const f=document.getElementById('f'),q=document.getElementById('q'),n=document.getElementById('n'),ok=document.getElementById('ok'),send=document.getElementById('send');
+q.addEventListener('input',()=>n.textContent=`${q.value.length} / 280`);
+await Live.init();
+const chip=document.getElementById('live');chip.classList.add('on');chip.lastElementChild.textContent=Live.mode==='local'?'ensayo local':'zuzenean · en directo';
+f.addEventListener('submit',async e=>{e.preventDefault();const text=q.value.trim();if(text.length<2)return;
+  send.disabled=true;
+  try{await Live.push(`rooms/${room}/questions`,{text:text.slice(0,280),t:Date.now()});
+    q.value='';n.textContent='0 / 280';ok.textContent='Bidalita! Beste bat? · ¡Enviada! ¿Otra?';}
+  catch(err){ok.textContent='Ezin izan da bidali. Saiatu berriz. · No se pudo enviar. Inténtalo de nuevo.';}
+  setTimeout(()=>{send.disabled=false;},4000);});
+})();
+</script>
+</body>
+</html>
