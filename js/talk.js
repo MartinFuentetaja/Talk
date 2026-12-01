@@ -179,56 +179,64 @@ class Mech{
   }
 }
 
-/* ===================== hydrogen orbitals (point cloud) ===================== */
-const ORB={
-  '1s':{f:(x,z)=>Math.exp(-Math.hypot(x,z)),ext:5,nuc:[[0,0]]},
-  '2s':{f:(x,z)=>{const r=Math.hypot(x,z);return(2-r)*Math.exp(-r/2);},ext:14,nuc:[[0,0]]},
-  '2p':{f:(x,z)=>z*Math.exp(-Math.hypot(x,z)/2),ext:14,nuc:[[0,0]]},
-  '3d':{f:(x,z)=>{const r2=x*x+z*z;return(3*z*z-r2)*Math.exp(-Math.sqrt(r2)/3);},ext:24,nuc:[[0,0]]},
-  'H₂ σ':{f:(x,z)=>Math.exp(-Math.hypot(x-.7,z))+Math.exp(-Math.hypot(x+.7,z)),ext:5,nuc:[[-.7,0],[.7,0]]},
-  'H₂ σ*':{f:(x,z)=>Math.exp(-Math.hypot(x-.7,z))-Math.exp(-Math.hypot(x+.7,z)),ext:5,nuc:[[-.7,0],[.7,0]]},
-};
-class Orbitals{
-  constructor(root){this.root=root;this.cv=$('canvas',root);this.info=$('.orbinfo',root);this.run=false;const btns=$('.orbbtns',root);
-    Object.keys(ORB).forEach(k=>{const b=el('button','btn sm',k);b.onclick=()=>{this.set(k);$$('button',btns).forEach(x=>x.setAttribute('aria-pressed',x===b));};btns.appendChild(b);});
-    $('button',btns).setAttribute('aria-pressed','true');this.set('1s');}
-  set(k){const o=ORB[k];this.k=k;this.pts=[];let mx=0;for(let i=0;i<=160;i++)for(let j=0;j<=160;j++){const v=o.f(-o.ext+2*o.ext*i/160,-o.ext+2*o.ext*j/160);mx=Math.max(mx,v*v);}this.max=mx*1.05;
-    this.info.textContent=`Hidrogenoa · ${k} · ±${o.ext} a₀ (1 a₀ = 0,53 Å)`;}
-  sample(n){const o=ORB[this.k];let tries=0;while(n>0&&tries<n*400){tries++;const x=(Math.random()*2-1)*o.ext,z=(Math.random()*2-1)*o.ext,v=o.f(x,z);if(Math.random()*this.max<v*v){this.pts.push([x,z,v>=0]);n--;}}}
-  start(){if(this.run)return;this.run=true;const tick=()=>{if(!this.run)return;if(this.pts.length<7000)this.sample(RM?7000:90);this.draw();requestAnimationFrame(tick);};tick();}
+/* ===================== protein: ribbon → atoms ===================== */
+// Crambin (PDB 1CRN, 46 aminoácidos, 327 átomos pesados)
+const PROT={e:"NCCOCOCNCCOCOCNCCOCSNCCOCSNCCOCCCNCCOCONCCOCCCCNCCOCCCNCCOCNCCOCCCNCNNNCCOCONCCOCCONNCCOCCCCCCCNCCOCCONNCCOCCCNCCOCSNCCOCCCNCNNNCCOCCCCNCCOCCCNCCONCCOCOCNCCOCCCNCCOCCCOONCCOCNCCOCCCCNCCOCSNCCOCNCCOCOCNCCOCCCCCCCONCCOCOCNCCONCCOCSNCCOCCCCNCCOCCCCNCCOCCCCNCCOCCCNCCONCCOCNCCOCOCNCCOCSNCCOCCCNCCONCCOCCOONCCOCCCCCCCONCCOCNCCOCCONO",x:[17,14.1,3.6,17,12.8,4.3,15.7,12.8,5.1,15.3,13.8,5.6,18.2,12.7,5.3,19.3,12.8,4.5,18.1,11.5,6.3,15.1,11.6,5.3,13.9,11.5,6.1,14.2,10.8,7.4,15,9.9,7.4,12.7,10.7,5.3,13.3,9.4,4.9,12.5,11.4,3.9,13.5,11.2,8.4,13.7,10.7,9.8,12.3,10.4,10.3,11.4,11.3,10.2,14.4,11.7,10.7,15.9,12.4,10,12,9.3,10.9,10.6,9,11.4,10.7,8.8,12.9,11.7,8.3,13.5,10.1,7.8,10.7,9.8,8,8.9,9.6,9.1,13.6,9.4,9,15,9.3,7.7,15.6,9.5,7.5,16.8,8.2,10,15.3,7.3,9.8,14.1,8.4,9.8,13,8.9,6.7,14.8,8.7,5.3,15.3,8.8,4.4,14.1,8.7,4.9,12.9,7.3,5.1,16,6.3,5.2,15,8.9,3.1,14.4,8.9,2.1,13.3,7.6,2.1,12.5,7.7,2,11.2,9.2,0.7,13.9,10.7,0.7,14.3,8.8,-0.5,13,11.2,-0.5,15.1,6.5,2.2,13.2,5.1,2.2,12.5,5.1,3.4,11.5,4.7,3.3,10.3,4,2.4,13.5,2.7,2.9,12.9,3.8,1,14.2,5.6,4.5,11.9,5.6,5.8,11.1,6.4,5.5,9.8,6.1,5.9,8.7,6,7,11.9,7.6,4.9,10,8.5,4.6,8.8,7.8,3.6,7.9,7.9,3.8,6.7,9.8,4,9.3,10.8,3.6,8.1,11.2,4.7,7.2,12.1,5.6,8,12.8,6.6,7.4,12.5,6.9,6.2,13.6,7.3,8.2,7.2,2.6,8.4,6.5,1.6,7.6,5.4,2.3,6.8,5.2,2,5.6,5.9,0.5,8.4,7,-0.3,9,4.6,3.2,7.4,3.5,3.9,6.8,4.1,4.9,5.7,3.5,5,4.6,2.7,4.7,7.7,1.8,3.7,8.6,1.6,2.6,8.2,1.4,4.3,9.8,5.3,5.5,6,5.9,6.4,5.1,6.3,5.6,3.8,6.1,6.1,2.7,7.2,7,5.8,7.9,8,4.9,8.9,7.6,4,7.5,9.4,5,9.6,8.5,3.2,8.2,10.3,4.1,9.1,9.8,3.3,6.9,4.4,4,7.3,3.6,2.8,6.1,3.2,1.9,6.2,3.1,0.7,8.1,2.4,3.2,9.6,2.9,3.7,10,3.9,3.3,10.1,2,4.5,5,2.9,2.6,3.8,2.6,1.7,3.3,3.9,1,2.9,3.8,-0.2,2.7,2,2.6,1.4,1.8,1.8,3.2,0.5,3,3.3,5,1.7,2.9,6.3,1.1,3.7,6.6,-0.1,3.2,7.1,-1.1,3,7.4,2.2,2.6,9,1.6,5,6.2,-0.1,5.9,6.5,-1.2,5.7,5.6,-2.4,6.2,5.9,-3.5,7.4,6.5,-0.7,7.7,7.7,0.2,7.9,8.9,-0.6,9.2,8.9,-1.3,9.5,9.5,-2.4,8.7,10.3,-3,10.8,9.5,-2.9,5.1,4.4,-2.2,4.9,3.4,-3.3,4.4,4,-4.6,5,3.8,-5.7,4.2,2.2,-2.9,5,1.2,-2,3.9,0.1,-1.6,6.1,0.6,-2.8,3.3,4.8,-4.5,2.8,5.4,-5.8,3.6,6.5,-6.3,3.3,7,-7.4,1.4,5.8,-5.5,1.2,5.7,-4,2.4,4.9,-3.4,4.6,7,-5.6,5.4,8.2,-6,5,9.5,-5.3,5.5,10.5,-5.7,4.2,9.4,-4.3,3.8,10.6,-3.5,5,11.4,-3,5.9,10.8,-2.5,3,10.2,-2.2,2.1,9.1,-2.6,2.3,11.3,-1.6,5,12.7,-3.2,6.1,13.5,-2.7,6.4,13.2,-1.2,5.5,13.1,-0.4,5.7,15,-2.9,4.7,14.9,-4,4,13.6,-3.8,7.7,13.3,-0.9,8.1,13.1,0.5,7.4,14.1,1.4,7,13.7,2.5,9.6,13.3,0.7,10.4,12.1,0.1,11.9,12.2,0.4,12.4,13.2,0.7,12.5,11.1,0.3,7.2,15.3,1,6.6,16.3,1.9,5.2,15.9,2.4,4.8,16.2,3.5,6.6,17.7,1.2,4.4,15.3,1.4,3.1,14.9,1.8,3.1,13.6,2.6,2.3,13.5,3.6,2.2,14.6,0.5,1.8,16,-0.1,0.9,13.9,0.8,0.8,16.8,0.8,4,12.8,2.3,4.2,11.5,3.2,4.6,11.9,4.6,4.2,11.3,5.5,5,10.5,2.5,4.3,9.8,1,5.4,13,4.7,5.9,13.5,6,4.7,13.9,6.9,4.5,13.4,8,6.9,14.6,5.8,3.8,14.8,6.4,2.7,15.2,7.2,1.7,14.1,7.4,0.9,14.1,8.5,2,16.5,6.6,1.7,16.2,5.2,2.9,17.7,6.7,1.6,13.2,6.5,0.7,12,6.7,1.1,11.1,7.8,0.3,10.6,8.5,0.8,11.2,5.3,-0.2,10,5.4,-1.5,10.3,5.6,0.2,8.8,5.1,-2.5,9.3,5.7,-0.8,7.7,5.2,-2.1,8,5.4,-3.1,7.1,5.5,2.5,11,8,3,10,8.9,3.6,10.5,10.2,3.8,9.7,11.2,4.1,9.1,8.2,5.1,10,7.8,3.5,8.3,7,4,11.8,10.2,4.8,12.3,11.4,6.3,12.2,11.1,7,12.8,12,6.7,11.6,10,8.1,11.7,9.6,8.5,13.1,9.2,7.6,13.9,8.9,8.5,10.7,8.5,8,9,8.9,9.8,13.4,9.2,10.3,14.8,8.8,11.3,14.7,7.7,12,13.6,7.6,10.8,15.5,10.1,12.1,14.8,10.7,9.7,15.7,11.1,12.7,15.7,11.8,11.5,15.8,7,12.6,15.9,6,13.6,16.9,6.6,13.2,18,6.9,12,16.4,4.7,10.9,15.3,4.2,13.1,16.5,3.6,10.2,16,2.9,14.9,16.5,6.5,15.9,17.5,6.9,16.9,17.6,5.8,17.1,16.7,5,16.6,17,8.3,17.4,15.7,8.1,15.6,17,9.4,18.3,15.2,9.2,17.7,18.7,5.8,18.6,18.9,4.7,19.9,18,4.9,20.6,17.7,3.9,18.9,20.4,4.8,18.2,20.9,5.9,17.4,19.9,6.6,20.2,17.7,6.2,21.5,17,6.5,21.1,15.5,6.4,20.1,15,5.9,22.1,14.7,7,22,13.2,7,21.9,12.6,8.4,21.9,11.4,8.4,23.2,12.7,6.3,21.9,13.4,9.4,21.9,12.9,10.8,20.6,13.2,11.5,20.4,14.3,11.9,23.1,13.6,11.6,24.3,13.4,10.7,23.3,12.9,13,19.8,12.1,11.6,18.5,12.3,12.3,18.7,12.5,13.8,19.5,11.7,14.4,17.6,11.1,12,17.2,10.9,10.2,17.9,13.3,14.4,17.9,13.4,15.9,17.4,12.2,16.6,16.7,11.4,16,17.1,14.7,16.1,16.1,14.7,15,16.9,14.2,13.8,17.7,12.1,17.9,17.3,11,18.7,15.9,10.7,18.9,15.4,9.6,19.2,15,11.7,18.7,13.6,11.6,18.8,12.9,11.2,17.5,11.7,11,17.4,12.9,12.7,19.6,13.1,14.1,19,14.1,14.3,18.2,12.3,15,19.3,13.7,11.2,16.4,13.3,10.7,15.1,14.3,9.7,14.6,14.9,9.9,13.6,13.2,11.9,14.1,12,12.8,14.4,12.1,13.9,15.3,10.8,12.6,13.8,11,14.7,15.6,9.7,13.4,14,9.8,14.5,15,8.7,15.3,15.3,14.3,8.6,15.4,15.4,7.7,15.2,15.2,6.5,14.3,16.1,5.7,14,15.7,7.1,16.7,14,6.5,13.7,13.5,5.4,12.9,13.3,5.9,11.5,13.7,6.9,11,12.3,4.8,13.5,12.5,4.3,14.9,12,4.8,15.9,13.4,3.3,15,12.7,5,10.7],ca:[1,8,15,21,27,34,40,48,55,60,71,77,85,96,104,111,117,128,136,143,147,154,161,170,175,183,189,194,201,213,220,224,230,238,246,254,261,265,270,277,283,290,294,302,314,319]};
+class ProteinView{
+  constructor(root){this.root=root;this.cv=$('canvas',root);this.run=false;this.mode=0;this.t=0;this.ang=0.4;
+    const n=PROT.e.length;let cx=0,cy=0,cz=0;this.at=[];
+    for(let i=0;i<n;i++){const a={e:PROT.e[i],x:PROT.x[3*i],y:PROT.x[3*i+1],z:PROT.x[3*i+2]};this.at.push(a);cx+=a.x;cy+=a.y;cz+=a.z;}
+    cx/=n;cy/=n;cz/=n;this.at.forEach(a=>{a.x-=cx;a.y-=cy;a.z-=cz;});
+    this.R=Math.max(...this.at.map(a=>Math.hypot(a.x,a.y,a.z)))+1;
+    // covalent bonds from distances (S–S bridges are a bit longer)
+    this.b=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const A=this.at[i],B=this.at[j];
+      if(Math.hypot(A.x-B.x,A.y-B.y,A.z-B.z)<((A.e==='S'||B.e==='S')?2.15:1.75))this.b.push([i,j]);}
+    // smooth Cα trace (Catmull-Rom), coloured blue → red from start to end of the chain
+    const ca=PROT.ca.map(i=>this.at[i]),m=ca.length;this.tr=[];
+    for(let k=0;k<m-1;k++){const p0=ca[Math.max(0,k-1)],p1=ca[k],p2=ca[k+1],p3=ca[Math.min(m-1,k+2)];
+      for(let q=0;q<6;q++){const t=q/6,t2=t*t,t3=t2*t,f=(a,b,c,d)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t2+(3*b-a-3*c+d)*t3);
+        this.tr.push({x:f(p0.x,p1.x,p2.x,p3.x),y:f(p0.y,p1.y,p2.y,p3.y),z:f(p0.z,p1.z,p2.z,p3.z),u:(k+t)/(m-1)});}}
+    this.tr.push({x:ca[m-1].x,y:ca[m-1].y,z:ca[m-1].z,u:1});
+    const cnt={};this.at.forEach(a=>{cnt[a.e]=(cnt[a.e]||0)+1;});
+    const lg=$('.protlegend',root);
+    if(lg)lg.innerHTML=[['C','Karbonoa','Carbono'],['N','Nitrogenoa','Nitrógeno'],['O','Oxigenoa','Oxígeno'],['S','Sufrea','Azufre']]
+      .map(([e,eu,es])=>`<span><i style="background:${this.col(e)}"></i><b>${cnt[e]||0}</b><span>${bi(eu,es)}</span></span>`).join('');
+    this.btns=$$('[data-pmode]',root);this.btns.forEach(b=>b.onclick=()=>this.set(+b.dataset.pmode));this.set(0);}
+  col(e){return e==='S'?COL.s:COL[e]||COL.C;}
+  set(m){this.mode=m;this.btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pmode===m)));this.root.classList.toggle('atoms',m===1);if(RM)this.t=m;}
+  key(e){if(e.key==='ArrowRight'&&this.mode===0){this.set(1);return true;}if(e.key==='ArrowLeft'&&this.mode===1){this.set(0);return true;}return false;}
+  start(){if(this.run)return;this.run=true;let last=performance.now();
+    const tick=now=>{if(!this.run)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)this.ang+=dt*.3;
+      const d=this.mode-this.t;this.t+=Math.sign(d)*Math.min(Math.abs(d),dt*1.4);this.draw();requestAnimationFrame(tick);};requestAnimationFrame(tick);}
   stop(){this.run=false}
-  draw(){const {ctx,w,h}=fitCanvas(this.cv);ctx.clearRect(0,0,w,h);const o=ORB[this.k],s=Math.min(w,h)/2/o.ext,cx=w/2,cy=h/2;
-    ctx.strokeStyle='rgba(22,33,43,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();
-    const sz=Math.max(1.5,w/360);
-    for(const [x,z,pos] of this.pts){ctx.fillStyle=pos?'rgba(43,87,201,.55)':'rgba(217,71,63,.55)';ctx.fillRect(cx+x*s-sz/2,cy-z*s-sz/2,sz,sz);}
-    for(const [x,z] of o.nuc){ctx.beginPath();ctx.arc(cx+x*s,cy-z*s,Math.max(4,w/90),0,7);ctx.fillStyle=COL.ink;ctx.fill();}
-    ctx.fillStyle=COL.ink2;ctx.font='12px "JetBrains Mono", monospace';ctx.textAlign='right';ctx.fillText(`${this.pts.length.toLocaleString('es-ES')} neurketa · mediciones`,w-8,16);}
-}
-
-/* ===================== interactions chart (log scale, range bars) ===================== */
-function drawInteractions(host){
-  const rows=[
-    {g:'cov',eu:'Lotura kobalentea',es:'Enlace covalente',lo:50,hi:110},
-    {g:'nc',eu:'Ioi-zubia',es:'Puente salino',lo:1,hi:5},
-    {g:'nc',eu:'Hidrogeno-zubia',es:'Puente de hidrógeno',lo:1,hi:5},
-    {g:'nc',eu:'π–π pilaketa',es:'Apilamiento π–π',lo:1,hi:3},
-    {g:'nc',eu:'Efektu hidrofobikoa',es:'Efecto hidrofóbico',lo:0.5,hi:2},
-    {g:'nc',eu:'Van der Waals',es:'Van der Waals',lo:0.2,hi:1},
-  ];
-  const W=760,L=230,R=40,top=36,rh=46,H=top+rows.length*rh+44,lmin=Math.log10(0.1),lmax=Math.log10(200);
-  const X=v=>L+(Math.log10(v)-lmin)/(lmax-lmin)*(W-L-R);
-  const col={cov:COL.v,nc:COL.N};
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Interakzioen energiak, kcal/mol, eskala logaritmikoa">`;
-  [0.1,1,10,100].forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${top-8}" y2="${H-36}" stroke="rgba(22,33,43,.12)"/><text x="${X(v)}" y="${H-16}" text-anchor="middle" font-size="13">${String(v).replace('.',',')}</text>`;});
-  s+=`<text x="${W-R}" y="${H-0}" text-anchor="end" font-size="12">kcal/mol (log)</text>`;
-  s+=`<rect x="${X(10)}" y="${top-14}" width="${X(15)-X(10)}" height="${rows.length*rh+10}" fill="rgba(227,169,25,.18)" stroke="${COL.ink}" stroke-dasharray="5 4"/>`;
-  s+=`<text x="${X(12.2)}" y="${top-20}" text-anchor="middle" font-size="12" class="val">sendagai on bat, guztira · un buen fármaco, en total</text>`;
-  rows.forEach((r,i)=>{const y=top+i*rh+8,x1=X(r.lo),x2=X(r.hi);
-    s+=`<text x="${L-14}" y="${y+10}" text-anchor="end" font-size="17" class="lab">${r.eu}</text><text x="${L-14}" y="${y+27}" text-anchor="end" font-size="12" font-style="italic">${r.es}</text>`;
-    s+=`<g><title>${r.es}: ${String(r.lo).replace('.',',')}–${r.hi} kcal/mol</title><rect x="${x1}" y="${y}" width="${Math.max(6,x2-x1)}" height="20" rx="4" fill="${col[r.g]}" stroke="${COL.ink}" stroke-width="1.5"/></g>`;
-    s+=`<text x="${x2+8}" y="${y+15}" font-size="13" class="val">${String(r.lo).replace('.',',')}–${r.hi}</text>`;});
-  s+='</svg>';
-  host.innerHTML=s+`<div class="legend"><span><i style="background:${COL.v}"></i>Kobalentea · Covalente</span><span><i style="background:${COL.N}"></i>Ez-kobalenteak · No covalentes</span></div>`;
+  draw(){const {ctx,w,h}=fitCanvas(this.cv);ctx.clearRect(0,0,w,h);
+    const s=Math.min(w,h)/(2*this.R)*1.02,cx=w/2,cy=h/2,ca=Math.cos(this.ang),sa=Math.sin(this.ang),ct=Math.cos(.35),st=Math.sin(.35),R=this.R;
+    const pr=a=>{const x1=a.x*ca+a.z*sa,z1=-a.x*sa+a.z*ca;return {x:cx+x1*s,y:cy-(a.y*ct-z1*st)*s,z:a.y*st+z1*ct};};
+    const t=ease(this.t);
+    if(t<.999){ // ribbon, the way proteins appear in textbooks
+      // one polyline per residue (6 samples), painted back to front
+      ctx.globalAlpha=1-t;const P=this.tr.map(pr),ch=[];
+      for(let i=0;i<P.length-1;i+=6){const j=Math.min(P.length-1,i+6);let z=0;for(let k=i;k<=j;k++)z+=P[k].z;ch.push({i,j,z:z/(j-i+1)});}
+      ch.sort((a,b)=>a.z-b.z);ctx.lineJoin='round';
+      for(const c of ch){const u=this.tr[c.i].u;
+        ctx.beginPath();ctx.moveTo(P[c.i].x,P[c.i].y);for(let k=c.i+1;k<=c.j;k++)ctx.lineTo(P[k].x,P[k].y);
+        ctx.lineCap='butt';ctx.lineWidth=s*1.7;ctx.strokeStyle=COL.ink;ctx.stroke();
+        // colour starts one sample earlier so it hides the outline where two residues meet
+        const i0=Math.max(0,c.i-1);ctx.beginPath();ctx.moveTo(P[i0].x,P[i0].y);for(let k=i0+1;k<=c.j;k++)ctx.lineTo(P[k].x,P[k].y);
+        ctx.lineCap='round';ctx.lineWidth=s*1.2;ctx.strokeStyle=`hsl(${222-212*u},62%,${50+c.z/R*14}%)`;ctx.stroke();}
+    }
+    if(t>.001){ // every atom: C, N, O, S
+      ctx.globalAlpha=t;const P=this.at.map(pr),items=[];
+      this.b.forEach(([i,j])=>items.push({z:(P[i].z+P[j].z)/2-.05,i,j}));P.forEach((p,i)=>items.push({z:p.z,i,j:-1}));
+      items.sort((a,b)=>a.z-b.z);const gr=.6+.4*t;
+      for(const it of items){const a=P[it.i];
+        if(it.j<0){const e=this.at[it.i].e;ball(ctx,a.x,a.y,(e==='S'?.62:.46)*s*gr*(1+a.z/R*.15),this.col(e),COL.ink,1);continue;}
+        const b=P[it.j],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;ctx.lineCap='round';
+        ctx.lineWidth=s*.26;ctx.strokeStyle=COL.ink;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        ctx.lineWidth=s*.14;ctx.strokeStyle=shade(this.col(this.at[it.i].e),.15);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mx,my);ctx.stroke();
+        ctx.strokeStyle=shade(this.col(this.at[it.j].e),.15);ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(b.x,b.y);ctx.stroke();}
+    }
+    ctx.globalAlpha=1;}
 }
 
 /* ===================== degree-change stats (unit chart) ===================== */
@@ -484,9 +492,8 @@ $$('canvas[data-dock]').forEach(cv=>{const d=new Dock(cv,cv.dataset.dock);comps.
 $$('canvas[data-md]').forEach(cv=>{const m=new MD(cv);comps.push({el:cv,start:()=>m.start(),stop:()=>m.stop()});});
 $$('canvas[data-capsid]').forEach(cv=>comps.push({el:cv,start:()=>drawCapsid(cv),stop:()=>{}}));
 $$('[data-mech]').forEach(r=>{const m=new Mech(r);comps.push({el:r,start:()=>m.start(),stop:()=>m.stop()});});
-$$('[data-orbitals]').forEach(r=>{const o=new Orbitals(r);comps.push({el:r,start:()=>o.start(),stop:()=>o.stop()});});
+$$('[data-protein]').forEach(r=>{const p=new ProteinView(r);comps.push({el:r,start:()=>p.start(),stop:()=>p.stop(),key:e=>p.key(e)});});
 $$('[data-simbuild]').forEach(r=>{const b=new SimBuild(r);comps.push({el:r,start:()=>b.start(),stop:()=>b.stop(),key:e=>b.key(e)});});
-$$('[data-interactions]').forEach(drawInteractions);
 $$('[data-stats]').forEach(drawStats);
 $$('[data-day]').forEach(h=>drawDay(h,$('[data-daylegend]',h.parentElement)));
 $$('[data-timeline]').forEach(b=>{const t=setupTimeline(b);comps.push({el:b,start:()=>{},stop:()=>{},key:e=>t.key(e)});});

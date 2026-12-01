@@ -74,8 +74,6 @@ La propagación DNS y el certificado HTTPS pueden tardar horas. **Si no está li
 
 | Archivo | Contenido | Crédito |
 |---|---|---|
-| `dipc.jpg` | Edificio del DIPC | Luistxo, CC BY-SA 3.0 (Wikimedia Commons) |
-| `ibm-quantum.jpg` | IBM Quantum System Two, Donostia | Íñigo Sierra, Irekia / Eusko Jaurlaritza, CC BY 4.0 |
 | `hawking.jpg` | Stephen Hawking en gravedad cero (2007) | Jim Campbell/Aero-News Network (via NASA), CC BY 3.0 |
 | `unzue.jpg` | Juan Carlos Unzué | Xavier Rondón Medina, CC BY-SA 2.0 |
 | `bidea-1.jpg` … `bidea-5.jpg` | Tus fotos: bachillerato, grado, máster, doctorado y una de «¿y después?» | — |
