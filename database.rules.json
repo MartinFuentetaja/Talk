@@ -3,12 +3,12 @@
     "rooms": {
       "$room": {
         ".read": "auth != null && ($room === 'eso' || $room === 'bach')",
-        ".write": "auth != null && auth.provider === 'password' && auth.token.email === 'CAMBIA_ESTO@ejemplo.com'",
+        ".write": "auth != null && auth.provider === 'password' && (auth.token.email === 'CAMBIA_ESTO@ejemplo.com' || auth.token.email === 'OTRA_PERSONA@ejemplo.com')",
         "quiz": {
           "answers": {
             "$q": {
               "$uid": {
-                ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('quiz/state/reveal').val() !== true",
+                ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('quiz/state/reveal').val() !== true && root.child('rooms').child($room).child('quiz/state/open').val() === true && root.child('rooms').child($room).child('quiz/state/ends').isNumber() && now <= root.child('rooms').child($room).child('quiz/state/ends').val() + 2000",
                 ".validate": "newData.hasChildren(['team','opt','t']) && newData.child('team').isString() && newData.child('team').val().matches(/^[HCNO]$/) && newData.child('opt').isNumber() && newData.child('opt').val() >= 0 && newData.child('opt').val() <= 2"
               }
             }

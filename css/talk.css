@@ -119,6 +119,19 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--ink-2);border-
 .team button{cursor:pointer;width:30px;height:30px;border:2px solid var(--ink);background:var(--paper);font-family:var(--mono);font-weight:600;border-radius:4px}
 .team .ans{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 .quizside{display:grid;gap:14px}
+.qtimer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:-4px 0 16px}
+.qtimer .tbar{height:14px;border:2px solid var(--ink);background:var(--paper);position:relative;overflow:hidden}
+.qtimer .tbar i{position:absolute;left:0;top:0;bottom:0;background:var(--n);transition:width .2s linear}
+.qtimer .tnum{font-family:var(--mono);font-weight:600;font-size:max(26px,calc(var(--u)*3.4));font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.qtimer.warn .tbar i{background:var(--o)} .qtimer.warn .tnum{color:var(--o)}
+.qtimer.up .tnum{color:var(--o);font-size:max(20px,calc(var(--u)*2.4))}
+.team.answered{border-color:var(--n);box-shadow:inset 4px 0 0 var(--n)}
+.team.right{border-color:var(--ok);background:#DEF1E7;box-shadow:inset 4px 0 0 var(--ok)}
+.team.wrong{border-color:var(--o);background:#FBE7E5;box-shadow:inset 4px 0 0 var(--o)}
+.qsum{font-family:var(--display);font-weight:700;font-size:16px;line-height:1.3;border:2px dashed rgba(22,33,43,.35);padding:10px 12px;display:grid;gap:4px}
+.qsum.ready{border:2px solid var(--ok);color:var(--ok)}
+.qsum.done{border:2px solid var(--ink);background:var(--paper)}
+.qsum .r{color:var(--ok)} .qsum .w{color:var(--o)} .qsum .x{color:var(--ink-2);font-weight:400}
 .quizside .qr .code{width:150px}
 
 /* countdown, hands */
@@ -258,6 +271,17 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--ink-2);border-
 #toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;max-width:min(92vw,640px);
   background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1.3;box-shadow:4px 4px 0 rgba(22,33,43,.3)}
 #toast.bad{background:var(--o)} #toast.ok{background:var(--ok)}
+/* private presentation: nothing behind the gate is shown until the presenter is verified */
+#gate{z-index:45}
+body.locked #home,body.locked #stage,body.locked #bar,body.locked #notes,body.locked #role{display:none!important}
+/* role badge: always visible, top-right */
+#role{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:35;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+#role i{width:9px;height:9px;border-radius:50%;background:var(--ink-2)}
+#role.ok{background:var(--ok);border-color:var(--ok);color:#fff} #role.ok i{background:#fff}
+#role.warn{background:#FFF3D1;border-color:var(--s)} #role.warn i{background:var(--s)}
+#role.bad{background:#FBE7E5;border-color:var(--o)} #role.bad i{background:var(--o)}
 .adminbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px solid var(--ink);background:var(--paper);padding:12px 14px}
 .homeconn{font-family:var(--mono);font-size:14px;line-height:1.4;flex:1 1 260px;min-width:0;display:flex;gap:8px;align-items:baseline}
 .homeconn::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--ink-2);transform:translateY(1px)}

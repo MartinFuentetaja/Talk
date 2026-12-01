@@ -32,7 +32,7 @@ Teclas: `→`/`←` avanzar y retroceder · `N` notas · `G` guion · `F` pantal
 2. **Build → Realtime Database → Create database.** Ubicación: Europa (`europe-west1`). Empieza en *locked mode*.
 3. **Build → Authentication → Get started → Sign-in method.** Activa **Anonymous** y **Email/Password**.
 4. **Authentication → Users → Add user**: tu email y una contraseña. Es la cuenta de ponente.
-5. **Realtime Database → Rules**: pega el contenido de `database.rules.json`, cambia `CAMBIA_ESTO@ejemplo.com` por el email del paso 4 y pulsa **Publish**.
+5. **Realtime Database → Rules**: pega el contenido de `database.rules.json`, cambia `CAMBIA_ESTO@ejemplo.com` por el email del paso 4 y pulsa **Publish**. La regla admite varios ponentes: cambia `OTRA_PERSONA@ejemplo.com` por el email de otra persona (y créale su usuario en el paso 4), o borra `|| auth.token.email === 'OTRA_PERSONA@ejemplo.com'` si solo vas a ser tú. Para añadir más, repite `|| auth.token.email === '...'`. Escribe los emails en minúsculas.
 6. **Project settings (⚙) → General → Your apps → Web (`</>`)**: registra una app y copia el objeto `firebaseConfig` en `js/firebase-config.js`. Comprueba que incluye `databaseURL`.
 7. **Authentication → Settings → Authorized domains**: añade el dominio donde publiques (por ejemplo `tuusuario.github.io` o tu dominio propio).
 
@@ -40,7 +40,11 @@ La `apiKey` de Firebase no es secreta: se publica en todas las webs que usan Fir
 - Los alumnos solo pueden escribir su propia respuesta, su propia puntuación y preguntas nuevas, con longitud limitada.
 - Solo tu cuenta puede cambiar de pregunta, sumar puntos o borrar.
 
-En la presentación, el botón de la barra inferior indica el estado: `ensayo local` / `en directo · sin sesión` / `en directo`. Haz clic en él para iniciar sesión como ponente.
+**La presentación (`index.html`) es privada:** con Firebase configurado, solo se ve después de entrar con una cuenta cuyo email esté en la regla del paso 5. Las páginas de los alumnos (`jokoa`, `lehiaketa`, `galderak`) siguen abiertas para que entren con el QR. El navegador recuerda la sesión. Arriba a la derecha, un indicador muestra **PONENTE** (verde) o **ANÓNIMO** (amarillo).
+
+Ojo: esto impide que los alumnos vean las diapositivas desde la web, pero el código sigue siendo público en el repositorio de GitHub. Para ocultarlo del todo habría que hacer privado el repositorio, y GitHub Pages con repositorio privado es de pago.
+
+Si el centro bloquea Firebase, la pantalla de acceso ofrece «Continuar sin directo» al cabo de unos segundos.
 
 ## 3. Publicar en GitHub Pages (gratis)
 

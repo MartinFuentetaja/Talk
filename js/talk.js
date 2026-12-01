@@ -344,30 +344,61 @@ function setupLiveQuiz(box){const room=box.dataset.livequiz;let q=0,reveal=false
   function paintScores(){TEAMS.forEach(t=>{$('.pts',rows[t[0]]).textContent=scores[t[0]]||0;});}
   function teamMajority(){const per={};Object.values(answers).forEach(a=>{if(!a||!rows[a.team])return;(per[a.team]=per[a.team]||[0,0,0])[a.opt]++;});
     const res={};for(const k in per){const c=per[k];const m=c.indexOf(Math.max(...c));res[k]={opt:m,n:c.reduce((x,y)=>x+y,0)};}return res;}
+  // summary box under the teams: who has answered, then (after "Erantzuna") who got it right
+  const sum=el('div','qsum');sum.setAttribute('aria-live','polite');teams.after(sum);
   function paintAnswers(){const all=Object.values(answers).filter(Boolean);const cnt=[0,0,0];all.forEach(a=>{if(a.opt>=0&&a.opt<3)cnt[a.opt]++;});
-    $$('.opt',box).forEach((o,k)=>{$('.cnt',o).textContent=cnt[k]||'';$('.bar',o).style.width=all.length?`${cnt[k]/all.length*100}%`:'0';});
-    const maj=teamMajority();TEAMS.forEach(t=>{const m=maj[t[0]];$('.ans',rows[t[0]]).textContent=m?`erantzuna · respuesta: ${'ABC'[m.opt]}${m.n>1?` (${m.n})`:''}`:'—';});
+    // option counts stay hidden until the answer is revealed, so teams cannot copy from the projector
+    $$('.opt',box).forEach((o,k)=>{$('.cnt',o).textContent=reveal&&cnt[k]?cnt[k]:'';$('.bar',o).style.width=reveal&&all.length?`${cnt[k]/all.length*100}%`:'0';});
+    const maj=teamMajority(),ok=QUIZ[q].ok,right=[],wrong=[],none=[];
+    TEAMS.forEach(t=>{const m=maj[t[0]],row=rows[t[0]],a=$('.ans',row);row.classList.remove('answered','right','wrong');
+      if(!m){a.textContent=reveal?'ez du erantzun · sin respuesta':'itxaroten · esperando…';none.push(t[1]);return;}
+      if(!reveal){row.classList.add('answered');a.textContent=`✓ erantzunda · respondido${m.n>1?` (${m.n})`:''}`;return;}
+      const good=m.opt===ok;row.classList.add(good?'right':'wrong');(good?right:wrong).push(t[1]);
+      a.textContent=`${'ABC'[m.opt]} · ${good?'zuzen · bien (+1)':'gaizki · mal'}`;});
+    const n=TEAMS.length-none.length;
+    if(!reveal){sum.className='qsum'+(n===TEAMS.length?' ready':'');
+      sum.textContent=n===TEAMS.length?`${n}/${TEAMS.length} talde · equipos ✓ Prest! · ¡Listos! Pulsa «Erantzuna».`:`${n}/${TEAMS.length} talde · equipos han respondido`;}
+    else{sum.className='qsum done';sum.replaceChildren(
+      el('div','r',`✓ Zuzen · Bien: ${right.join(', ')||'inor ez · nadie'}`),
+      ...(wrong.length?[el('div','w',`✗ Gaizki · Mal: ${wrong.join(', ')}`)]:[]),
+      ...(none.length?[el('div','x',`— Erantzunik gabe · Sin respuesta: ${none.join(', ')}`)]:[]));}
     votes.textContent=`${all.length} erantzun · respuestas`;}
   function render(){const Q=QUIZ[q];box.classList.toggle('revealed',reveal);
     $('.qn',box).textContent=`GALDERA · PREGUNTA ${q+1} / ${QUIZ.length}`;$('.q',box).innerHTML=bi(Q.eu,Q.es);
     const o=$('.opts',box);o.innerHTML='';Q.o.forEach((x,k)=>{const b=el('button','opt');if(k===Q.ok)b.dataset.ok='';
       b.innerHTML=`<span class="bar"></span><b>${'ABC'[k]}</b><span>${bi(x[0],x[1])}</span><span class="cnt"></span>`;b.onclick=()=>$$('.opt',o).forEach(z=>z.classList.toggle('picked',z===b));o.appendChild(b);});
     if(unsub)unsub();answers={};paintAnswers();unsub=Live.on(`rooms/${room}/quiz/answers/${q}`,v=>{answers=v||{};paintAnswers();});}
+  // ---- answer timer: the presenter starts it; phones show the same countdown (server time) and lock at 0
+  const QTIME=30;let open=false,ends=0;
+  const timer=el('div','qtimer');
+  timer.innerHTML=`<button class="btn primary" data-qstart>▶ Hasi · Empezar ${QTIME}″</button><div class="tbar"><i></i></div><span class="tnum">${QTIME}</span>`;
+  $('.q',box).after(timer);
+  const tnum=$('.tnum',timer),tbar=$('.tbar i',timer),tbtn=$('[data-qstart]',timer);
+  function paintTimer(){const rem=ends?Math.max(0,ends-Live.now()):QTIME*1000,s=Math.ceil(rem/1000);
+    const running=open&&rem>0,up=!!ends&&rem===0;
+    timer.className='qtimer'+(running?' run':'')+(running&&s<=10?' warn':'')+(up?' up':'');
+    tnum.textContent=up?'0 · Denbora! · ¡Tiempo!':s+'″';tbar.style.width=`${rem/(QTIME*1000)*100}%`;
+    tbtn.textContent=ends?`↺ Berriz · Otra vez ${QTIME}″`:`▶ Hasi · Empezar ${QTIME}″`;}
+  setInterval(()=>{if(box.closest('.slide.active'))paintTimer();},200);
+  tbtn.onclick=()=>{if(!needAdmin()&&Live.mode!=='local')return;open=true;ends=Live.now()+QTIME*1000;reveal=false;box.classList.remove('revealed');paintAnswers();paintTimer();push();};
   // sends the current question to the students' phones (only the presenter account may)
-  function push(){if(canWrite()){safe(Live.set(`rooms/${room}/quiz/state`,{q,open:true,reveal}));return;}
+  function push(){if(canWrite()){safe(Live.set(`rooms/${room}/quiz/state`,{q,open,reveal,ends}));return;}
     if(LIVE.ok&&Live.mode!=='local'&&Date.now()-warnedQuiz>20000){warnedQuiz=Date.now();toast('Los móviles no verán las preguntas hasta que entres como ponente (abajo a la derecha).','bad');}}
-  $('[data-qprev]',box).onclick=()=>{q=Math.max(0,q-1);reveal=false;render();push();};
-  $('[data-qnext]',box).onclick=()=>{q=Math.min(QUIZ.length-1,q+1);reveal=false;render();push();};
-  $('.reveal',box).onclick=async()=>{if(reveal)return;reveal=true;box.classList.add('revealed');push();
+  $('[data-qprev]',box).onclick=()=>{q=Math.max(0,q-1);reveal=false;open=false;ends=0;render();paintTimer();push();};
+  $('[data-qnext]',box).onclick=()=>{q=Math.min(QUIZ.length-1,q+1);reveal=false;open=false;ends=0;render();paintTimer();push();};
+  const awardedLocal=new Set();
+  $('.reveal',box).onclick=async()=>{if(reveal)return;reveal=true;open=false;box.classList.add('revealed');push();paintAnswers();paintTimer();
     const maj=teamMajority(),ok=QUIZ[q].ok,key=`rooms/${room}/quiz/awarded/${q}`;
-    let done=false;if(LIVE.ok){await new Promise(r=>{const u=Live.on(key,v=>{done=!!v;setTimeout(()=>u&&u(),0);r();});});}
-    if(done)return;
+    // award +1 once per question (also safe if the button is pressed again after a reload)
+    let done=awardedLocal.has(q);
+    if(!done&&LIVE.ok){await new Promise(r=>{let u=null;u=Live.on(key,v=>{done=!!v;setTimeout(()=>u&&u(),0);r();});});}
+    if(done)return;awardedLocal.add(q);
     for(const k in maj)if(maj[k].opt===ok)setScore(k,(scores[k]||0)+1);
     if(canWrite())safe(Live.set(key,true));};
   confirmBtn($('[data-clear]',box),async()=>{if(!needAdmin())return;if(!await safe(Live.remove(`rooms/${room}/quiz`)))return;
-    scores={};paintScores();q=0;reveal=false;render();push();toast('Concurso reiniciado ✓','ok');});
+    scores={};awardedLocal.clear();paintScores();q=0;reveal=false;open=false;ends=0;render();paintTimer();push();toast('Concurso reiniciado ✓','ok');});
   Live.on(`rooms/${room}/quiz/scores`,v=>{scores=v||{};paintScores();});
-  render();
+  render();paintTimer();
   return {start:push};}
 
 function setupQCount(e){Live.on(`rooms/${e.dataset.qcount}/questions`,v=>{e.textContent=Object.keys(v||{}).length;});}
@@ -388,6 +419,12 @@ function setConn(){const c=$('#conn'),t=$('span',c),h=$('#homeconn'),hb=$('#home
   else if(Live.isAdmin()){txt='ponente ✓';cls='ok';}
   else{txt='Entrar como ponente';cls='warn';}
   t.textContent=txt;c.className=cls;
+  // persistent role badge (top-right)
+  const r=$('#role'),rt=$('span',r);
+  if(!LIVE.ok){rt.textContent='Sin conexión';r.className='bad';}
+  else if(Live.mode==='local'){rt.textContent='Ensayo local';r.className='warn';}
+  else if(Live.isAdmin()){rt.textContent='Ponente';r.className='ok';}
+  else{rt.textContent='Anónimo · entrar';r.className='warn';}
   if(h){h.className='homeconn '+cls;
     h.textContent=!LIVE.ok?'Sin conexión con la base de datos.':Live.mode==='local'?'Modo ensayo (sin Firebase): solo entre pestañas de este navegador.'
       :Live.isAdmin()?`Directo listo · ponente: ${Live.user.email||''}`:'Directo conectado, pero no has entrado como ponente: los alumnos no verán las preguntas del concurso y no podrás borrar.';
@@ -406,15 +443,33 @@ function loginErr(err){const c=String(err&&err.code||'');
   if(/network/.test(c))return 'Sin conexión a internet.';
   return 'No se pudo entrar: '+(c||err.message);}
 function restartCurrent(){const s=cur();if(s)comps.forEach(c=>{if(s.contains(c.el))c.start();});}
+
+/* ---------- private presentation (gate) ----------
+   With Firebase configured, the slides only show after signing in with an account that the
+   database rules accept as presenter (the emails in the ".write" rule). Student pages stay public. */
+const GATED=Live.mode==='firebase';
+function lock(){document.body.classList.add('locked');$('#gate').hidden=false;}
+function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;setConn();restartCurrent();}
+async function verifyAdmin(){try{await Live.set('rooms/eso/_ping',Date.now());await Live.remove('rooms/eso/_ping');return true;}catch(_){return false;}}
+function showGateForm(msg){$('#gatemsg').textContent=msg||'Esta presentación es privada. Entra con tu cuenta de ponente.';$('#gateform').hidden=false;setTimeout(()=>$('#gate-email').focus(),50);}
+$('#gateform').addEventListener('submit',async e=>{e.preventDefault();const email=$('#gate-email').value.trim(),btn=$('button',$('#gateform'));$('#gateerr').textContent='';btn.disabled=true;
+  try{await Live.login(email,$('#gate-pw').value);}catch(err){$('#gateerr').textContent=loginErr(err);btn.disabled=false;return;}
+  if(!await verifyAdmin()){$('#gateerr').textContent=`Esta cuenta (${email}) no tiene permiso de ponente. Para darle acceso, añade su email a la regla ".write" en Firebase → Realtime Database → Rules y pulsa Publish.`;btn.disabled=false;return;}
+  btn.disabled=false;$('#gate-pw').value='';unlock();toast('Has entrado como ponente ✓','ok');});
+$('#gateoffline').onclick=unlock;
+if(GATED){lock();
+  // if Firebase cannot be reached (e.g. blocked school network), offer to continue without live features
+  setTimeout(()=>{if(document.body.classList.contains('locked')&&!LIVE.ok){$('#gatemsg').textContent='No se puede conectar con Firebase (¿red del centro?). Puedes seguir sin las partes en directo.';$('#gateoffline').hidden=false;}},12000);}
 $('[data-lclose]').onclick=()=>{$('#login').hidden=true;};
 $('#homelogin').onclick=openLogin;
+$('#role').onclick=openLogin;
 $('#loginform').addEventListener('submit',async e=>{e.preventDefault();const email=$('#lg-email').value.trim(),btn=$('button',$('#loginform'));$('#lgerr').textContent='';btn.disabled=true;
   try{await Live.login(email,$('#lg-pw').value);}catch(err){$('#lgerr').textContent=loginErr(err);btn.disabled=false;return;}
   // self-check: can this account write? (fails if the email in the database rules does not match)
   try{await Live.set('rooms/eso/_ping',Date.now());await Live.remove('rooms/eso/_ping');}
   catch(err){$('#lgerr').textContent=`Has entrado, pero las reglas de la base de datos no reconocen «${email}». En Firebase → Realtime Database → Rules, la línea ".write" de $room debe llevar exactamente este email (en minúsculas). Cámbialo y pulsa Publish.`;btn.disabled=false;setConn();return;}
   btn.disabled=false;$('#lg-pw').value='';$('#login').hidden=true;setConn();toast('Has entrado como ponente ✓','ok');restartCurrent();});
-$('#logout').onclick=async()=>{try{await Live.logout();}catch(_){} $('#login').hidden=true;setTimeout(setConn,800);};
+$('#logout').onclick=async()=>{try{await Live.logout();}catch(_){} $('#login').hidden=true;if(GATED){location.reload();return;}setTimeout(setConn,800);};
 
 /* ===================== wiring ===================== */
 const comps=[];
@@ -435,14 +490,17 @@ $$('[data-qr]').forEach(renderQR);
 $$('.poll').forEach(p=>{const opts=$$('.opt',p);opts.forEach(o=>o.onclick=()=>opts.forEach(z=>z.classList.toggle('picked',z===o)));$('.reveal',p).onclick=()=>p.classList.add('revealed');});
 $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
 
-Live.init().then(()=>{LIVE.ok=true;
+Live.init().then(async()=>{LIVE.ok=true;
   $$('[data-board]').forEach(setupBoard);
   $$('[data-livequiz]').forEach(b=>{const q=setupLiveQuiz(b);comps.push({el:b,start:q.start,stop:()=>{}});});
   $$('[data-qcount]').forEach(setupQCount);
   $$('[data-qwall]').forEach(setupQWall);
   Live.onAuth=()=>{setConn();if(Live.isAdmin())restartCurrent();};setConn();
-  const s=cur();if(s)comps.forEach(c=>{if(s.contains(c.el))c.start();});
-}).catch(e=>{console.warn('live init',e);setConn();});
+  if(GATED&&document.body.classList.contains('locked')){
+    if(Live.isAdmin()&&await verifyAdmin())unlock();
+    else showGateForm(Live.isAdmin()?'Esta cuenta no tiene permiso de ponente. Entra con otra.':undefined);
+  }else restartCurrent();
+}).catch(e=>{console.warn('live init',e);setConn();if(GATED){$('#gatemsg').textContent='No se puede conectar con Firebase. Puedes seguir sin las partes en directo.';$('#gateoffline').hidden=false;}});
 
 /* ===================== presenter core ===================== */
 const DECKS={eso:{name:'DBH 3 · 3º ESO'},bach:{name:'2. Batxilergoa'}};
@@ -500,6 +558,7 @@ $('#bar').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if
   else if(k==='guion')toggleGuion();else if(k==='fs')fullscreen();else if(k==='conn')openLogin();});
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(document.body.classList.contains("locked"))return;
   const t=e.target,tag=t&&t.tagName,k=e.key;
   if(!$('#login').hidden){if(k==='Escape')$('#login').hidden=true;return;}
   if(tag==='INPUT'||tag==='TEXTAREA'||t.isContentEditable)return;

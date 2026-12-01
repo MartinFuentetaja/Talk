@@ -54,6 +54,8 @@ Live.init = function(){
       });
     });
     const ref = p => db.ref(p);
+    // server clock offset, so every device counts down against the same time
+    ref('.info/serverTimeOffset').on('value', s => { Live.offset = s.val() || 0; });
     Live.api = {
       on(path, cb){ const r = ref(path); const h = s => cb(s.val()); r.on('value', h); return () => r.off('value', h); },
       set: (p, v) => ref(p).set(v),
@@ -65,6 +67,8 @@ Live.init = function(){
   })();
   return ready;
 };
+Live.offset = 0;
+Live.now = () => Date.now() + (Live.offset || 0);
 Live.on = (p, cb) => Live.api.on(p, cb);
 Live.set = (p, v) => Live.api.set(p, v);
 Live.update = (p, o) => Live.api.update(p, o);

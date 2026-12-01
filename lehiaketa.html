@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/base.css?v=20261201c">
 <style>
 .q{font-family:var(--display);font-weight:800;font-size:clamp(22px,6vw,30px);line-height:1.1}
 .q .es{font-size:.6em}
@@ -17,6 +17,12 @@
 .score b{font-size:24px}
 .fb{font-family:var(--display);font-weight:800;font-size:24px;min-height:1.2em}
 .fb.ok{color:var(--ok)} .fb.ko{color:var(--o)}
+.stimer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.stimer .tbar{height:12px;border:2px solid var(--ink);background:var(--paper);position:relative;overflow:hidden}
+.stimer .tbar i{position:absolute;left:0;top:0;bottom:0;background:var(--n);transition:width .2s linear}
+.stimer .tnum{font-family:var(--mono);font-weight:600;font-size:26px;font-variant-numeric:tabular-nums;min-width:2.6ch;text-align:right}
+.stimer.warn .tbar i{background:var(--o)} .stimer.warn .tnum{color:var(--o)}
+.opt:disabled{cursor:default}
 </style>
 </head>
 <body data-deck="eso">
@@ -38,9 +44,9 @@
   </section>
   <span class="livechip" id="live"><i></i><span>…</span></span>
 </main>
-<script src="js/firebase-config.js"></script>
-<script src="js/live.js"></script>
-<script src="js/sci.js"></script>
+<script src="js/firebase-config.js?v=20261201c"></script>
+<script src="js/live.js?v=20261201c"></script>
+<script src="js/sci.js?v=20261201c"></script>
 <script>
 (async()=>{
 const {QUIZ,TEAMS}=SCI;
@@ -59,18 +65,31 @@ function render(){
   const t=TEAMS.find(x=>x[0]===team);
   scoreEl.innerHTML=`<span class="el" style="background:${t[2]};color:${t[3]}">${t[0]}</span><span>${t[1]}</span><b>${scores[team]||0}</b>`;
   if(!state||state.q==null||!QUIZ[state.q]){area.innerHTML='<p class="wait">Itxaron galderari…<br><i style="font-weight:400;font-size:.8em">Espera a la pregunta…</i></p>';return;}
-  const q=QUIZ[state.q];
+  // the question only appears once the presenter starts the 30″ timer
+  if(!state.open&&!state.reveal){area.className='';area.innerHTML=`<p class="wait">${state.q+1}. galdera laster…<br><i style="font-weight:400;font-size:.8em">Pregunta ${state.q+1} enseguida…</i></p>`;return;}
+  const q=QUIZ[state.q],act=active();wasActive=act;
   area.className=state.reveal?'revealed':'';
-  area.innerHTML=`<p class="lbl">Galdera · Pregunta ${state.q+1} / ${QUIZ.length}</p><p class="q"><span class="eu">${q.eu}</span><span class="es">${q.es}</span></p><div class="opts"></div><p class="fb"></p>`;
+  area.innerHTML=`<p class="lbl">Galdera · Pregunta ${state.q+1} / ${QUIZ.length}</p><p class="q"><span class="eu">${q.eu}</span><span class="es">${q.es}</span></p>
+    <div class="stimer"><div class="tbar"><i></i></div><span class="tnum"></span></div><div class="opts"></div><p class="fb"></p>`;
   const o=area.querySelector('.opts');
-  q.o.forEach((x,k)=>{const b=document.createElement('button');b.className='opt'+(mine===k?' picked':'');if(k===q.ok)b.dataset.ok='';
+  q.o.forEach((x,k)=>{const b=document.createElement('button');b.className='opt'+(mine===k?' picked':'');if(state.reveal&&k===q.ok)b.dataset.ok='';
     b.innerHTML=`<b>${'ABC'[k]}</b><span><span class="eu">${x[0]}</span><span class="es">${x[1]}</span></span><span></span>`;
-    b.disabled=!!state.reveal;
-    b.onclick=async()=>{if(state.reveal)return;mine=k;render();try{await Live.set(`rooms/${room}/quiz/answers/${state.q}/${Live.uid}`,{team,opt:k,t:Date.now()});}catch(e){console.warn(e);}};
+    b.disabled=!act;
+    b.onclick=async()=>{if(!active())return;mine=k;render();try{await Live.set(`rooms/${room}/quiz/answers/${state.q}/${Live.uid}`,{team,opt:k,t:Date.now()});}catch(e){console.warn(e);}};
     o.appendChild(b);});
   const fb=area.querySelector('.fb');
   if(state.reveal){if(mine==null){fb.textContent='Ez duzu erantzun · No has respondido';}else if(mine===q.ok){fb.className='fb ok';fb.textContent='Zuzen! · ¡Correcto!';}else{fb.className='fb ko';fb.textContent='Ia-ia… · Casi…';}}
+  else if(!act){fb.className='fb ko';fb.textContent=mine==null?'Denbora amaitu da · Se acabó el tiempo':'Denbora amaitu da. Erantzuna bidalita ✓ · Tiempo. Respuesta enviada ✓';}
+  else if(mine!=null){fb.className='fb ok';fb.textContent='Erantzuna bidalita ✓ (alda dezakezu · puedes cambiarla)';}
+  paintTimer();
 }
+const QTIME=30;let wasActive=false;
+const left=()=>state&&state.ends?Math.max(0,state.ends-Live.now()):0;
+const active=()=>!!(state&&state.open&&!state.reveal&&left()>0);
+function paintTimer(){const n=area.querySelector('.stimer');if(!n)return;const rem=left(),s=Math.ceil(rem/1000);
+  n.classList.toggle('warn',rem>0&&s<=10);n.querySelector('.tbar i').style.width=`${rem/(QTIME*1000)*100}%`;
+  n.querySelector('.tnum').textContent=state.reveal?'':rem>0?s+'″':'0″';}
+setInterval(()=>{if(!team||!state)return;paintTimer();if(wasActive&&!active())render();},200);
 let lastQ=null;
 Live.on(`rooms/${room}/quiz/state`,v=>{state=v;if(v&&v.q!==lastQ){lastQ=v.q;mine=null;}if(team)render();});
 Live.on(`rooms/${room}/quiz/scores`,v=>{scores=v||{};if(team)render();});

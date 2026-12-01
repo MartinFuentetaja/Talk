@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/talk.css">
+<link rel="stylesheet" href="css/base.css?v=20261201c">
+<link rel="stylesheet" href="css/talk.css?v=20261201c">
 </head>
 <body>
 
@@ -655,6 +655,22 @@
 
 <div id="notes" hidden></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="gate" class="overlay" hidden>
+  <div class="gin login">
+    <div class="eyebrow">Martin Fuentetaja Leza · DIPC</div>
+    <h2><span class="eu">Aurkezpen pribatua</span><span class="es">Presentación privada</span></h2>
+    <p class="txt" id="gatemsg">Conectando…</p>
+    <form id="gateform" class="field" style="gap:12px" hidden>
+      <label class="lbl" for="gate-email">Email</label><input id="gate-email" type="email" autocomplete="username" required>
+      <label class="lbl" for="gate-pw">Contraseña</label><input id="gate-pw" type="password" autocomplete="current-password" required>
+      <div class="row"><button class="btn primary">Entrar</button></div>
+    </form>
+    <p class="note" id="gateerr"></p>
+    <p class="note">¿Eres alumno o alumna? Usa el QR que sale en la pantalla de clase.</p>
+    <button class="btn sm" id="gateoffline" hidden>Continuar sin directo</button>
+  </div>
+</div>
+<button id="role" class="warn" title="Modo de esta pantalla. Clic para entrar o salir como ponente."><i></i><span>Conectando…</span></button>
 
 <div id="guion" class="overlay" hidden>
   <div class="gin">
@@ -694,9 +710,9 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/firebase-config.js"></script>
-<script src="js/live.js"></script>
-<script src="js/sci.js"></script>
-<script src="js/talk.js"></script>
+<script src="js/firebase-config.js?v=20261201c"></script>
+<script src="js/live.js?v=20261201c"></script>
+<script src="js/sci.js?v=20261201c"></script>
+<script src="js/talk.js?v=20261201c"></script>
 </body>
 </html>
