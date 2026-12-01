@@ -444,12 +444,19 @@ function loginErr(err){const c=String(err&&err.code||'');
   return 'No se pudo entrar: '+(c||err.message);}
 function restartCurrent(){const s=cur();if(s)comps.forEach(c=>{if(s.contains(c.el))c.start();});}
 
-/* ---------- private presentation (gate) ----------
-   With Firebase configured, the slides only show after signing in with an account that the
-   database rules accept as presenter (the emails in the ".write" rule). Student pages stay public. */
+/* ---------- private talks (gate) ----------
+   With Firebase configured, the home page is public, but opening a talk (#eso-…, #bach-…) needs an
+   account that the database rules accept as presenter (the emails in the ".write" rule).
+   Student pages (jokoa, lehiaketa, galderak) stay public. */
 const GATED=Live.mode==='firebase';
-function lock(){document.body.classList.add('locked');$('#gate').hidden=false;}
-function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;setConn();restartCurrent();}
+let verified=!GATED,pending=null,gateTimer=null;
+function lock(){document.body.classList.add('locked');$('#gate').hidden=false;$('#gateerr').textContent='';
+  if(LIVE.ok)showGateForm();else{$('#gatemsg').textContent='Conectando…';$('#gateform').hidden=true;}
+  // if Firebase cannot be reached (e.g. blocked school network), offer to continue without live features
+  clearTimeout(gateTimer);gateTimer=setTimeout(()=>{if(!$('#gate').hidden&&!LIVE.ok){$('#gatemsg').textContent='No se puede conectar con Firebase (¿red del centro?). Puedes seguir sin las partes en directo.';$('#gateoffline').hidden=false;}},12000);}
+function closeGate(){document.body.classList.remove('locked');$('#gate').hidden=true;pending=null;showHome(true);}
+function unlock(){verified=true;document.body.classList.remove('locked');$('#gate').hidden=true;setConn();
+  const p=pending;pending=null;if(p)go(p[0],p[1],p[2]);else restartCurrent();}
 async function verifyAdmin(){try{await Live.set('rooms/eso/_ping',Date.now());await Live.remove('rooms/eso/_ping');return true;}catch(_){return false;}}
 function showGateForm(msg){$('#gatemsg').textContent=msg||'Esta presentación es privada. Entra con tu cuenta de ponente.';$('#gateform').hidden=false;setTimeout(()=>$('#gate-email').focus(),50);}
 $('#gateform').addEventListener('submit',async e=>{e.preventDefault();const email=$('#gate-email').value.trim(),btn=$('button',$('#gateform'));$('#gateerr').textContent='';btn.disabled=true;
@@ -457,9 +464,7 @@ $('#gateform').addEventListener('submit',async e=>{e.preventDefault();const emai
   if(!await verifyAdmin()){$('#gateerr').textContent=`Esta cuenta (${email}) no tiene permiso de ponente. Para darle acceso, añade su email a la regla ".write" en Firebase → Realtime Database → Rules y pulsa Publish.`;btn.disabled=false;return;}
   btn.disabled=false;$('#gate-pw').value='';unlock();toast('Has entrado como ponente ✓','ok');});
 $('#gateoffline').onclick=unlock;
-if(GATED){lock();
-  // if Firebase cannot be reached (e.g. blocked school network), offer to continue without live features
-  setTimeout(()=>{if(document.body.classList.contains('locked')&&!LIVE.ok){$('#gatemsg').textContent='No se puede conectar con Firebase (¿red del centro?). Puedes seguir sin las partes en directo.';$('#gateoffline').hidden=false;}},12000);}
+$('#gateback').onclick=closeGate;
 $('[data-lclose]').onclick=()=>{$('#login').hidden=true;};
 $('#homelogin').onclick=openLogin;
 $('#role').onclick=openLogin;
@@ -469,7 +474,7 @@ $('#loginform').addEventListener('submit',async e=>{e.preventDefault();const ema
   try{await Live.set('rooms/eso/_ping',Date.now());await Live.remove('rooms/eso/_ping');}
   catch(err){$('#lgerr').textContent=`Has entrado, pero las reglas de la base de datos no reconocen «${email}». En Firebase → Realtime Database → Rules, la línea ".write" de $room debe llevar exactamente este email (en minúsculas). Cámbialo y pulsa Publish.`;btn.disabled=false;setConn();return;}
   btn.disabled=false;$('#lg-pw').value='';$('#login').hidden=true;setConn();toast('Has entrado como ponente ✓','ok');restartCurrent();});
-$('#logout').onclick=async()=>{try{await Live.logout();}catch(_){} $('#login').hidden=true;if(GATED){location.reload();return;}setTimeout(setConn,800);};
+$('#logout').onclick=async()=>{try{await Live.logout();}catch(_){} $('#login').hidden=true;if(GATED){location.replace(location.pathname+location.search);return;}setTimeout(setConn,800);};
 
 /* ===================== wiring ===================== */
 const comps=[];
@@ -496,11 +501,10 @@ Live.init().then(async()=>{LIVE.ok=true;
   $$('[data-qcount]').forEach(setupQCount);
   $$('[data-qwall]').forEach(setupQWall);
   Live.onAuth=()=>{setConn();if(Live.isAdmin())restartCurrent();};setConn();
-  if(GATED&&document.body.classList.contains('locked')){
-    if(Live.isAdmin()&&await verifyAdmin())unlock();
-    else showGateForm(Live.isAdmin()?'Esta cuenta no tiene permiso de ponente. Entra con otra.':undefined);
-  }else restartCurrent();
-}).catch(e=>{console.warn('live init',e);setConn();if(GATED){$('#gatemsg').textContent='No se puede conectar con Firebase. Puedes seguir sin las partes en directo.';$('#gateoffline').hidden=false;}});
+  if(GATED){verified=Live.isAdmin()&&await verifyAdmin();
+    if(!$('#gate').hidden){if(verified)unlock();else showGateForm(Live.isAdmin()?'Esta cuenta no tiene permiso de ponente. Entra con otra.':undefined);}}
+  restartCurrent();
+}).catch(e=>{console.warn('live init',e);setConn();if(GATED&&!$('#gate').hidden){$('#gatemsg').textContent='No se puede conectar con Firebase. Puedes seguir sin las partes en directo.';$('#gateoffline').hidden=false;}});
 
 /* ===================== presenter core ===================== */
 const DECKS={eso:{name:'DBH 3 · 3º ESO'},bach:{name:'2. Batxilergoa'}};
@@ -513,6 +517,7 @@ function showHome(silent){st.deck=null;document.body.removeAttribute('data-deck'
   comps.forEach(c=>c.stop());homeMol.start();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
   if(!silent&&bc)bc.postMessage({home:true});}
 function go(deck,idx,opt={}){
+  if(!verified){pending=[deck,idx,opt];lock();return;}   // talks are private: ask for the presenter account first
   const D=DECKS[deck];idx=Math.max(0,Math.min(D.slides.length-1,idx));
   if(st.deck!==deck&&!st.t0)st.t0=Date.now();
   st.deck=deck;st.idx=idx;document.body.dataset.deck=deck;
@@ -558,7 +563,7 @@ $('#bar').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if
   else if(k==='guion')toggleGuion();else if(k==='fs')fullscreen();else if(k==='conn')openLogin();});
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  if(document.body.classList.contains("locked"))return;
+  if(document.body.classList.contains("locked")){if(e.key==='Escape')closeGate();return;}
   const t=e.target,tag=t&&t.tagName,k=e.key;
   if(!$('#login').hidden){if(k==='Escape')$('#login').hidden=true;return;}
   if(tag==='INPUT'||tag==='TEXTAREA'||t.isContentEditable)return;

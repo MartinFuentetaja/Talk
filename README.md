@@ -40,7 +40,7 @@ La `apiKey` de Firebase no es secreta: se publica en todas las webs que usan Fir
 - Los alumnos solo pueden escribir su propia respuesta, su propia puntuación y preguntas nuevas, con longitud limitada.
 - Solo tu cuenta puede cambiar de pregunta, sumar puntos o borrar.
 
-**La presentación (`index.html`) es privada:** con Firebase configurado, solo se ve después de entrar con una cuenta cuyo email esté en la regla del paso 5. Las páginas de los alumnos (`jokoa`, `lehiaketa`, `galderak`) siguen abiertas para que entren con el QR. El navegador recuerda la sesión. Arriba a la derecha, un indicador muestra **PONENTE** (verde) o **ANÓNIMO** (amarillo).
+**Las charlas son privadas:** la portada (`index.html`) es pública, pero al abrir una charla (`#eso-…`, `#bach-…`) se pide entrar con una cuenta cuyo email esté en la regla del paso 5. Las páginas de los alumnos (`jokoa`, `lehiaketa`, `galderak`) siguen abiertas para que entren con el QR. El navegador recuerda la sesión. Arriba a la derecha, un indicador muestra **PONENTE** (verde) o **ANÓNIMO** (amarillo).
 
 Ojo: esto impide que los alumnos vean las diapositivas desde la web, pero el código sigue siendo público en el repositorio de GitHub. Para ocultarlo del todo habría que hacer privado el repositorio, y GitHub Pages con repositorio privado es de pago.
 
