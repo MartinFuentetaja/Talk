@@ -134,6 +134,18 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--ink-2);border-
 .qsum.done{border:2px solid var(--ink);background:var(--paper)}
 .qsum .r{color:var(--ok)} .qsum .w{color:var(--o)} .qsum .x{color:var(--ink-2);font-weight:400}
 .quizside .qr .code{width:150px}
+.zg .qr .code{width:min(100%,30vh)}
+.qr.big .url{word-break:normal;overflow-wrap:normal;font-size:max(19px,calc(var(--u)*2.2));font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:.35em .6em;line-height:1.25}
+.qr.big .url::before{content:"Edo idatzi helbidea · O escribe la dirección:";display:block;font-family:var(--body);font-weight:400;font-size:.62em;color:var(--ink-2);margin-bottom:2px}
+.zg .qr.big .url{font-size:max(14px,calc(var(--u)*1.5))}
+.quizside .qr{justify-items:stretch}
+.quizside .qr .code{justify-self:center}
+.quizside .qr.big .url{font-size:13px;padding:.3em .45em;overflow-wrap:anywhere;min-width:0}
+.nweso.md{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.nweso.md .eqn{font-size:max(36px,calc(var(--u)*5))}
+.nweso.md .vcards{gap:calc(var(--u)*.8)}
+.nweso.md .vcard{grid-template-columns:minmax(70px,calc(var(--u)*10)) minmax(0,1fr);gap:calc(var(--u)*1.4);padding-top:calc(var(--u)*.7)}
+
 
 /* countdown, hands */
 .clock{font-family:var(--mono);font-weight:600;font-size:max(56px,calc(var(--u)*10));line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
@@ -177,10 +189,16 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--ink-2);border-
 .eqn{font-family:"Times New Roman",Times,serif;font-size:max(38px,calc(var(--u)*5.2));line-height:1;white-space:nowrap}
 .eqn b{font-weight:700}
 .vterms{display:grid;gap:calc(var(--u)*.7)}
-.vterms>div{display:grid;grid-template-columns:minmax(11.5em,max-content) minmax(0,1fr);gap:14px;align-items:center;border-top:2px solid var(--ink);padding-top:calc(var(--u)*.6)}
+.vterms>div{display:grid;grid-template-columns:minmax(56px,calc(var(--u)*7.5)) minmax(11.5em,max-content) minmax(0,1fr);gap:14px;align-items:center;border-top:2px solid var(--ink);padding-top:calc(var(--u)*.6)}
 .vf{font-family:"Times New Roman",Times,serif;font-size:max(19px,calc(var(--u)*2.3));white-space:nowrap}
+.vi svg{width:100%;height:auto;display:block}
 .vt{display:grid;gap:0;font-size:max(13px,calc(var(--u)*1.3));line-height:1.25;border-left:6px solid var(--vc);padding-left:10px}
 .vt b{font-family:var(--display);font-size:1.15em}.vt i{color:var(--ink-2);font-weight:400}
+.nweso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:calc(var(--u)*4);align-items:center}
+.vcards{display:grid;gap:calc(var(--u)*1.4)}
+.vcard{display:grid;grid-template-columns:minmax(90px,max(130px,calc(var(--u)*15))) minmax(0,1fr);gap:calc(var(--u)*2);align-items:center;border-top:2px solid var(--ink);padding-top:calc(var(--u)*1.1)}
+.vcard svg{width:100%;height:auto;display:block}
+.vcard .txt b{font-family:var(--display);font-size:1.1em}
 .mdwrap.mini{grid-template-columns:1fr;gap:calc(var(--u)*1.2);align-items:start}
 .mdwrap.mini .cbox{width:min(100%,calc(46vh*1000/560));justify-self:center}
 .mdctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--u)*2);align-items:center}
@@ -328,23 +346,29 @@ body.locked #home,body.locked #stage,body.locked #bar,body.locked #notes,body.lo
 .cyc .cn{font-family:var(--display);font-weight:700;font-size:18px;fill:var(--ink)}
 .cyc .ce{font-family:var(--mono);font-size:13px;fill:var(--ink-2)}
 .cyc .cc{font-family:var(--display);font-weight:800;font-size:22px;fill:var(--acc)}
-.scr{display:grid;gap:6px}
+.scr{display:grid;gap:4px}
 .xk{font-family:var(--display);font-weight:800;font-size:max(20px,calc(var(--u)*2.4));color:var(--acc);line-height:1;letter-spacing:0;flex:none}
 .scrh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.scrlog{font-family:var(--mono);font-size:max(10.5px,calc(var(--u)*1.05));color:var(--ink-2);text-transform:none;letter-spacing:0}
 .scr{align-content:start;gap:calc(var(--u)*1.1)!important}
-.scrrow{display:grid;grid-template-columns:minmax(10.5em,max-content) minmax(0,1fr) auto;gap:12px;align-items:center}
+.scrrow{display:grid;grid-template-columns:max-content minmax(60px,1fr) auto;gap:12px;align-items:center}
 .scrl{font-size:max(14px,calc(var(--u)*1.45));line-height:1.15}
 .scrl b{font-family:var(--display)} .scrl i{color:var(--ink-2)}
 .scrl small{display:block;font-family:var(--mono);font-size:max(10.5px,calc(var(--u)*1.05));color:var(--ink-2)}
 .scrbar{height:18px;border:2px solid var(--ink);background:#fff;position:relative}
 .scrbar i{position:absolute;left:0;top:0;bottom:0}
-.scrn{font-family:var(--mono);font-weight:600;font-size:max(14px,calc(var(--u)*1.55));font-variant-numeric:tabular-nums;text-align:right;min-width:9.5ch}
+.scrn{font-family:var(--mono);font-weight:600;font-size:max(15px,calc(var(--u)*1.7));font-variant-numeric:tabular-nums;text-align:right;min-width:4.5ch}
+.speed{display:grid;gap:4px;align-content:start}
+.sp-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em;font-family:var(--display);font-weight:800;font-size:max(26px,calc(var(--u)*3.6));line-height:1;margin:2px 0 4px}
+.sp-from{color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:.08em}
+.sp-arrow{color:var(--ink-2)} .sp-to{color:var(--acc)}
+.sp-es{font-family:var(--mono);font-size:max(13px,calc(var(--u)*1.4));color:var(--ink-2);margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{border:2px solid var(--ink);border-left:8px solid var(--pc);background:var(--paper);padding:.35em .7em;font-family:var(--display);font-weight:700;font-size:max(15px,calc(var(--u)*1.6))}
 .chips i{font-family:var(--body);font-weight:400;color:var(--ink-2)}
 
 @media (max-width:820px){
-  .hero,.txanda,.protwrap,.newton,.now,.tldetail,.zg,.mech,.simbuild{grid-template-columns:1fr}
+  .hero,.txanda,.protwrap,.newton,.nweso,.now,.tldetail,.zg,.mech,.simbuild{grid-template-columns:1fr}
   .molbox{max-width:300px}
   .dockwrap,.mdwrap,.quiz{grid-template-columns:1fr}
   .pipeline,.crewband{grid-template-columns:1fr}

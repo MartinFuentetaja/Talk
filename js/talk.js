@@ -330,7 +330,7 @@ const safe=p=>Promise.resolve(p).then(()=>true).catch(e=>{console.warn('live',e)
 function needAdmin(){if(canWrite())return true;toast(LIVE.ok?DENIED:'No hay conexión con la base de datos.','bad');return false;}
 let warnedQuiz=0;
 function siteURL(path){const base=window.SITE_URL||location.href;try{return new URL(path,base).href;}catch(_){return path;}}
-function renderQR(box){const url=siteURL(box.dataset.qr);box.innerHTML='';const code=el('div','code');box.append(code,el('div','url',url.replace(/^https?:\/\//,'')));
+function renderQR(box){const url=siteURL(box.dataset.qr);box.innerHTML='';const code=el('div','code');const u=el('div','url');u.innerHTML=url.replace(/^https?:\/\//,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\//g,'/<wbr>');box.append(code,u);
   try{new QRCode(code,{text:url,width:512,height:512,colorDark:'#16212B',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}catch(_){code.textContent='(QR)';}}
 
 function setupBoard(box){const room=box.dataset.board,ol=$('ol',box),pl=$('[data-players]',box);

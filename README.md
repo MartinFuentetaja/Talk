@@ -5,9 +5,9 @@ Web de las dos charlas (3º ESO y 2º Bachillerato) con participación en direct
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La presentación (tú la proyectas) |
-| `jokoa.html?r=eso` / `?r=bach` | Juego de docking en el móvil, con clasificación en directo |
-| `lehiaketa.html?r=eso` | Concurso por equipos desde el móvil |
-| `galderak.html?r=bach` | Preguntas anónimas para la ronda final |
+| `jokoa.html` | Juego de docking en el móvil, con clasificación en directo (un solo enlace para las dos charlas: borra la clasificación entre una y otra) |
+| `lehiaketa.html` | Concurso por equipos desde el móvil (ESO) |
+| `galderak.html` | Preguntas anónimas para la ronda final (un solo enlace para las dos charlas: borra las de una antes de la otra) |
 | `js/firebase-config.js` | Datos de tu proyecto de Firebase (paso 2) |
 | `database.rules.json` | Reglas de seguridad de la base de datos (paso 2) |
 | `img/` | Fotos (ver paso 5) |

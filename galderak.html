@@ -7,15 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/base.css?v=20261202b">
+<link rel="stylesheet" href="css/base.css?v=20261204b">
 </head>
 <body data-deck="bach">
 <main class="stu">
   <div class="stu-head">
-    <div class="tile" style="--tc:var(--n)"><span class="z">2</span><span class="sym">Ga</span><span class="nm">Galderak</span></div>
+    <div class="tile" style="--tc:var(--acc)"><span class="z">2</span><span class="sym">Ga</span><span class="nm">Galderak</span></div>
     <h1><span class="eu">Idatzi zure galdera</span><span class="es">Escribe tu pregunta</span></h1>
   </div>
-  <p class="note"><b>Izenik gabe.</b> Edozer: karrera, notak, dirua, beldurrak, unibertsitateko bizitza…<br><i>Sin nombre. Lo que sea: la carrera, notas, dinero, miedos, la vida en la universidad…</i></p>
+  <p class="note" id="note"><b>Izenik gabe.</b> Edozer: fisika, sendagaiak, ordenagailuak, karrera, unibertsitatea, beldurrak…<br><i>Sin nombre. Lo que sea: física, medicamentos, ordenadores, la carrera, la universidad, miedos…</i></p>
   <form id="f" class="field">
     <label class="lbl" for="q">Galdera · Pregunta</label>
     <textarea id="q" maxlength="280" required></textarea>
@@ -24,8 +24,8 @@
   <p class="toast" id="ok" aria-live="polite"></p>
   <span class="livechip" id="live"><i></i><span>…</span></span>
 </main>
-<script src="js/firebase-config.js?v=20261202b"></script>
-<script src="js/live.js?v=20261202b"></script>
+<script src="js/firebase-config.js?v=20261204b"></script>
+<script src="js/live.js?v=20261204b"></script>
 <script>
 (async()=>{
 const room=(new URLSearchParams(location.search).get('r')||'bach').replace(/[^a-z]/g,'')||'bach';
